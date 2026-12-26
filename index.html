@@ -82,10 +82,11 @@
     ::selection { background: var(--accent); color: var(--surface); }
     :focus-visible { outline: 2.5px solid var(--accent); outline-offset: 3px; }
     .tabular { font-variant-numeric: tabular-nums; }
-    .visually-hidden:where(:not(:focus-within, :active)) {
+    .visually-hidden {
       position: absolute !important; clip-path: inset(50%) !important;
       overflow: hidden !important; width: 1px !important; height: 1px !important;
       margin: -1px !important; padding: 0 !important; border: 0 !important; white-space: nowrap !important;
+      pointer-events: none !important;
     }
 
     .container { width: min(100% - 2rem, 1220px); margin-inline: auto; }
@@ -734,8 +735,10 @@
       display: flex; flex-direction: column; gap: 0.14rem;
       padding: 0.72rem 0.85rem; border-radius: var(--radius); min-height: 62px;
       border: 1px solid var(--concrete-line); background: var(--surface-white);
-      cursor: pointer; transition: border-color 150ms ease, background-color 150ms ease;
+      cursor: pointer; user-select: none;
+      transition: border-color 150ms ease, background-color 150ms ease;
     }
+    .opt-lbl:hover { border-color: var(--accent); }
     .opt-lbl strong { font-family: var(--font-display); font-size: 1.45rem; font-weight: 400; letter-spacing: 0.03em; color: var(--ink); line-height: 1; }
     .opt-lbl span { font-size: 0.75rem; color: var(--ink-muted); font-weight: 500; }
     .opt-item input:checked + .opt-lbl {
@@ -778,10 +781,13 @@
       min-height: 44px; padding: 0.48rem 0.7rem; border-radius: var(--radius);
       border: 1px solid var(--concrete-line); background: var(--surface-white);
       color: var(--ink-muted); font-size: 0.84rem; font-weight: 500; cursor: pointer;
+      user-select: none; transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
     }
+    .seg-lbl:hover { border-color: var(--accent); color: var(--ink); }
     .seg-opt input:checked + .seg-lbl {
       background: var(--accent); border-color: var(--accent); color: var(--surface-white);
     }
+    .seg-opt input:checked + .seg-lbl .sw-dot { border-color: rgba(255, 255, 255, 0.85); }
     .seg-opt input#aud-women:checked + .seg-lbl { background: var(--women-accent); border-color: var(--women-accent); color: #FFFFFF; }
     .seg-opt input#aud-men:checked + .seg-lbl { background: var(--men-accent); border-color: var(--men-accent); color: #FFFFFF; }
     .seg-opt input:focus-visible + .seg-lbl { outline: 2.5px solid var(--accent); outline-offset: 2px; }
