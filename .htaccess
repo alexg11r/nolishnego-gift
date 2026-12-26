@@ -1,10 +1,10 @@
-# Security & routing rules for Beget Free (Apache 2.4)
+# Security & routing rules (Apache 2.4)
 Options -Indexes
 ServerSignature Off
 DirectoryIndex index.html
 
 # Deny direct access to config, logs, data, dot-files and archives
-<FilesMatch "(^\.|^config\.php$|^composer\.(json|lock)$|\.(log|jsonl|json|md|zip|bak|sql|env)$)">
+<FilesMatch "(^\.|^config(\.example)?\.php$|^composer\.(json|lock)$|\.(log|jsonl|json|md|zip|bak|sql|env)$)">
   <IfModule mod_authz_core.c>
     Require all denied
   </IfModule>
@@ -13,6 +13,12 @@ DirectoryIndex index.html
     Deny from all
   </IfModule>
 </FilesMatch>
+
+# Block direct access to internal folders
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(lib|data|server_fonts)/ - [F,L]
+</IfModule>
 
 # Security headers
 <IfModule mod_headers.c>
@@ -31,9 +37,11 @@ DirectoryIndex index.html
   ExpiresByType application/javascript "access plus 7 days"
 </IfModule>
 
-# После включения бесплатного SSL (Let's Encrypt) в панели Beget
-# можно включить авторедирект на HTTPS в панели Beget или раскомментировать строки ниже:
-# RewriteEngine On
-# RewriteCond %{HTTP:X-Forwarded-Proto} !https
-# RewriteCond %{HTTPS} off
-# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# После включения бесплатного SSL (Let's Encrypt) на хостинге
+# можно включить авторедирект на HTTPS в панели хостинга или раскомментировать строки ниже:
+# <IfModule mod_rewrite.c>
+#   RewriteEngine On
+#   RewriteCond %{HTTP:X-Forwarded-Proto} !https
+#   RewriteCond %{HTTPS} off
+#   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# </IfModule>

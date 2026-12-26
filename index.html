@@ -1311,7 +1311,7 @@
             </div>
           </div>
 
-          <form id="cert-form" class="order-form" method="post" action="./send.php" novalidate>
+          <form id="cert-form" class="order-form" method="post" action="./tbank_init.php" novalidate>
             <!-- Honeypot -->
             <div class="visually-hidden" aria-hidden="true">
               <label for="nl-website">Ваш сайт</label>
@@ -1439,15 +1439,15 @@
 
             <div id="form-error" class="form-err-box" role="alert" hidden></div>
 
-            <button type="submit" id="nl-submit" class="btn btn-primary tabular" style="width:100%;min-height:56px;font-size:1.08rem;">Оформить сертификат · 7 500 ₽</button>
+            <button type="submit" id="nl-submit" class="btn btn-primary tabular" style="width:100%;min-height:56px;font-size:1.08rem;">Купить сертификат · 7 500 ₽</button>
 
             <div class="trust-pills">
               <div class="tp-row">
-                <span class="tp-item">Оплата по СБП после подтверждения</span>
+                <span class="tp-item">Онлайн-оплата картой, СБП или T-Pay</span>
                 <span class="tp-item">PNG для мессенджера + PDF A5</span>
                 <span class="tp-item">На все услуги и абонементы</span>
               </div>
-              <span class="tp-note">Нажимая «Оформить сертификат», вы соглашаетесь на обработку контактных данных для оформления заказа.</span>
+              <span class="tp-note">Нажимая «Купить сертификат», вы переходите к безопасной оплате через Т-Банк и соглашаетесь на обработку контактных данных.</span>
             </div>
           </form>
         </div>
@@ -1474,7 +1474,7 @@
             <div class="faq-list">
               <details name="faq" open>
                 <summary>Как происходит оплата и когда придёт сертификат? <span class="faq-plus" aria-hidden="true">+</span></summary>
-                <p>Вы отправляете заявку на сайте за пару минут. Администратор связывается с вами в Telegram или WhatsApp, отправляет реквизиты СБП и сразу после оплаты присылает готовую именную открытку в PNG и PDF A5 с уникальным номером.</p>
+                <p>Вы выбираете оформление и номинал, подписываете открытку и нажимаете «Купить сертификат» — откроется защищённая страница оплаты Т-Банка (карта, СБП или T-Pay). Сразу после оплаты система автоматически выдаст готовый сертификат в PNG и PDF A5 с уникальным номером: его можно скачать на странице подтверждения, забрать в Telegram-боте или получить копию на Email.</p>
               </details>
               <details name="faq">
                 <summary>На какие услуги и абонементы действует сертификат? <span class="faq-plus" aria-hidden="true">+</span></summary>
@@ -1524,11 +1524,11 @@
       </div>
       <div class="dlg-summary" id="dlg-summary"></div>
       <div id="dlg-test-note" class="dlg-test-badge" hidden>
-        Режим предпросмотра: на боевом хостинге заявки с готовой именной открыткой PNG и PDF A5 сразу приходят в Telegram-бот салона.
+        Режим предпросмотра: на боевом домене кнопка «Купить сертификат» сразу открывает оплату Т-Банка (карта / СБП / T-Pay) с автоматической выдачей PNG и PDF A5.
       </div>
       <ol class="dlg-steps">
-        <li>Администратор свяжется с вами в выбранном мессенджере и отправит реквизиты для оплаты по <strong>СБП</strong>.</li>
-        <li>Сразу после оплаты вы получите готовую именную открытку в <strong>PNG</strong> (для мессенджера) и <strong>PDF A5</strong> (для печати) с уникальным номером.</li>
+        <li>На боевом сайте сразу после оплаты открывается страница с готовой именной открыткой <strong>PNG</strong> и <strong>PDF A5</strong>.</li>
+        <li>Копию можно забрать в Telegram-боте салона или получить на Email.</li>
       </ol>
       <a id="dlg-contact-btn" class="btn btn-primary" style="width:100%;" target="_blank" rel="noopener" hidden>Написать в Telegram для оплаты</a>
       <button type="button" id="dlg-ok-btn" class="btn btn-outline-dark btn-sm" style="width:100%;">Закрыть</button>
@@ -1693,7 +1693,7 @@
       document.getElementById('np-title').textContent = p.title;
       document.getElementById('np-desc').textContent = p.desc;
 
-      document.getElementById('nl-submit').textContent = `Оформить сертификат · ${rub(p.price)}`;
+      document.getElementById('nl-submit').textContent = `Купить сертификат · ${rub(p.price)}`;
       document.getElementById('ms-title').textContent = p.title;
       document.getElementById('ms-price').textContent = `${rub(p.price)} · ${a.label} · PNG + PDF`;
       document.getElementById('toggle-env-btn').textContent = state.isOpen ? 'Сложить в конверт' : 'Открыть конверт';
@@ -1898,8 +1898,9 @@
       };
 
       const prevText = submitBtn.textContent;
+      let redirecting = false;
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Отправляем заявку...';
+      submitBtn.textContent = 'Переходим к оплате...';
 
       const showOrderModal = (data) => {
         const summary = document.getElementById('dlg-summary');
@@ -1917,13 +1918,13 @@
         addRow('Получатель', payload.rec);
         addRow('Сумма к оплате', data.total_display || rub(data.total), 'dlg-sum-total');
 
-        document.getElementById('dlg-title').textContent = `Заявка № ${data.order_code} принята`;
+        document.getElementById('dlg-title').textContent = `Предпросмотр заказа № ${data.order_code}`;
         document.getElementById('dlg-test-note').hidden = !data.test_mode;
 
         const contactBtn = document.getElementById('dlg-contact-btn');
         if (data.contact_url) {
           contactBtn.href = data.contact_url;
-          contactBtn.textContent = data.contact_label || 'Написать в Telegram для оплаты';
+          contactBtn.textContent = data.contact_label || 'Написать в Telegram';
           contactBtn.hidden = false;
         } else {
           contactBtn.hidden = true;
@@ -1937,7 +1938,7 @@
           const p = currentNom();
           const a = AUD_DEFAULTS[state.audience];
           const code = `NL-26-${Math.floor(1000 + Math.random() * 9000)}`;
-          const shortText = `Здравствуйте! Оформил(а) заявку на подарочный сертификат № ${code} на сумму ${rub(p.price)} (${a.label}). Подскажите реквизиты для оплаты.`;
+          const shortText = `Здравствуйте! Хочу оформить подарочный сертификат № ${code} на сумму ${rub(p.price)} (${a.label}).`;
           showOrderModal({
             ok: true,
             order_code: code,
@@ -1946,12 +1947,12 @@
             total_display: rub(p.price),
             test_mode: true,
             contact_url: `https://t.me/nolishnego?text=${encodeURIComponent(shortText)}`,
-            contact_label: 'Написать в Telegram для оплаты'
+            contact_label: 'Написать в Telegram салона'
           });
           return;
         }
 
-        const res = await fetch('./send.php', {
+        const res = await fetch('./tbank_init.php', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json; charset=utf-8',
@@ -1960,18 +1961,28 @@
           body: JSON.stringify(payload)
         });
         const data = await res.json().catch(() => null);
-        if (!res.ok || !data || !data.ok) {
-          showFormError((data && data.error) || 'Не удалось отправить заявку. Попробуйте ещё раз или напишите нам в Telegram @nolishnego.');
+        if (!res.ok || !data || !data.ok || !data.payment_url) {
+          showFormError((data && data.error) || 'Не удалось перейти к оплате. Попробуйте ещё раз или напишите нам в Telegram @nolishnego.');
           return;
         }
-        showOrderModal(data);
+        redirecting = true;
+        window.location.href = data.payment_url;
       } catch (_) {
         showFormError('Ошибка соединения с сервером. Напишите нам в Telegram @nolishnego или по телефону +7 (901) 705-02-05.');
       } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = prevText;
+        if (!redirecting) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = prevText;
+        }
       }
     });
+
+    if (new URLSearchParams(location.search).get('pay') === 'fail') {
+      showFormError('Оплата не была завершена — вы можете попробовать снова или написать нам в Telegram @nolishnego.');
+      if (history.replaceState) {
+        history.replaceState(null, '', location.pathname + location.hash);
+      }
+    }
 
     sync();
   </script>
