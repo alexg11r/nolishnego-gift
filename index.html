@@ -402,9 +402,9 @@
       text-transform: uppercase;
     }
     .cc-wish {
-      margin: 0.14rem 0 0; font-size: clamp(0.54rem, 1.55cqi, 0.73rem);
-      line-height: 1.35; color: var(--c-muted);
-      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      margin: 0.14rem 0 0; font-size: clamp(0.54rem, 1.52cqi, 0.72rem);
+      line-height: 1.34; color: var(--c-muted);
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
     }
     .cc-bot {
       display: flex; flex-direction: column; gap: 0.08rem;
@@ -542,7 +542,7 @@
     }
     .abon-box p { margin: 0; font-size: 1rem; color: #E2E0DD; line-height: 1.55; }
 
-    /* Two Visual Style Cards: Women (Light Concrete + #8C5E3C) & Men (Dark Concrete + #4A5568) */
+    /* Two Visual Style Cards: Clean Concrete Background + Crisp Character on Top (Zero Haze) */
     .styles-grid {
       margin-top: 1.5rem;
       display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -556,33 +556,31 @@
       box-shadow: 0 16px 38px -16px rgba(0, 0, 0, 0.32);
     }
     .style-card--women {
-      background: #E8E6E4;
+      background:
+        linear-gradient(92deg, rgba(245, 243, 242, 0.88) 0%, rgba(245, 243, 242, 0.62) 45%, rgba(245, 243, 242, 0) 68%),
+        url("./assets/concrete-light.jpg") center / cover no-repeat;
       color: #1D1D1D;
       border: 1px solid rgba(140, 94, 60, 0.45);
     }
     .style-card--men {
-      background: #1B1E24;
+      background:
+        linear-gradient(92deg, rgba(20, 23, 29, 0.88) 0%, rgba(24, 28, 35, 0.58) 46%, rgba(20, 23, 29, 0) 70%),
+        url("./assets/concrete-dark.jpg") center / cover no-repeat;
       color: #F5F3F2;
       border: 1px solid rgba(74, 85, 104, 0.7);
     }
-    .style-media { position: absolute; inset: 0; z-index: 1; }
-    .style-media img {
-      width: 100%; height: 100%; object-fit: cover; object-position: center top;
-      transition: transform 450ms ease;
+    .style-char {
+      position: absolute; right: 6px; bottom: 0; z-index: 2;
+      height: 95%; width: auto; max-width: 52%;
+      object-fit: contain; object-position: bottom right;
+      pointer-events: none;
+      transition: transform 420ms ease;
     }
-    .style-card:hover .style-media img { transform: scale(1.03); }
-    .style-card--women .style-media::after {
-      content: ""; position: absolute; inset: 0;
-      background: linear-gradient(95deg, rgba(245, 243, 242, 0.94) 0%, rgba(245, 243, 242, 0.78) 46%, rgba(245, 243, 242, 0.05) 78%);
-    }
-    .style-card--men .style-media::after {
-      content: ""; position: absolute; inset: 0;
-      background: linear-gradient(95deg, rgba(20, 23, 29, 0.94) 0%, rgba(24, 28, 35, 0.76) 48%, rgba(20, 23, 29, 0.08) 80%);
-    }
+    .style-card:hover .style-char { transform: scale(1.025); }
 
     .style-tag {
-      position: relative; z-index: 2; align-self: flex-start;
-      margin: 1.15rem 0 0 1.35rem; padding: 0.34rem 0.82rem;
+      position: relative; z-index: 3; align-self: flex-start;
+      margin: 1.25rem 0 0 1.4rem; padding: 0.34rem 0.85rem;
       border-radius: var(--radius);
       font-size: 0.84rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
     }
@@ -590,10 +588,10 @@
     .style-card--men .style-tag { background: var(--men-accent); color: #FFFFFF; }
 
     .style-body {
-      position: relative; z-index: 2; margin-top: auto;
+      position: relative; z-index: 3; margin-top: auto;
       padding: 1.4rem 1.4rem 1.55rem;
-      max-width: 53%;
-      display: flex; flex-direction: column; gap: 0.85rem;
+      max-width: 54%;
+      display: flex; flex-direction: column; gap: 0.9rem;
     }
     .style-body h3 {
       margin: 0; font-family: var(--font-display);
@@ -601,20 +599,20 @@
       font-weight: 400; letter-spacing: 0.03em; text-transform: uppercase;
       line-height: 1;
     }
-    .style-body p { margin: 0; font-size: 0.98rem; line-height: 1.5; }
-    .style-card--women .style-body p { color: #353535; }
-    .style-card--men .style-body p { color: #DCE2EC; font-weight: 300; }
+    .style-body p { margin: 0; font-size: 1.02rem; line-height: 1.48; }
+    .style-card--women .style-body p { color: #242424; }
+    .style-card--men .style-body p { color: #E2E8F0; font-weight: 300; }
 
     .style-noms { display: flex; flex-wrap: wrap; gap: 0.4rem; }
     .style-nom-chip { padding: 0.24rem 0.58rem; border-radius: 2px; font-size: 0.85rem; font-weight: 600; }
     .style-card--women .style-nom-chip {
-      background: rgba(140, 94, 60, 0.12);
-      border: 1px solid rgba(140, 94, 60, 0.38);
+      background: rgba(245, 243, 242, 0.86);
+      border: 1px solid rgba(140, 94, 60, 0.45);
       color: var(--women-dark);
     }
     .style-card--men .style-nom-chip {
-      background: rgba(74, 85, 104, 0.35);
-      border: 1px solid rgba(203, 213, 224, 0.35);
+      background: rgba(26, 32, 44, 0.78);
+      border: 1px solid rgba(203, 213, 224, 0.38);
       color: var(--men-soft);
     }
 
@@ -1006,8 +1004,11 @@
       .nom-grid, .opt-grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .nom-btn, .nom-btn.nom-wide, .opt-item, .opt-item.opt-span-3 { grid-column: span 1; }
       .nom-btn:last-child, .opt-item:last-child { grid-column: 1 / -1; }
-      .style-card { min-height: 360px; }
-      .style-body { max-width: 68%; padding: 1.15rem; }
+      .style-card { min-height: 365px; }
+      .style-char { height: 84%; max-width: 50%; right: -4px; }
+      .style-body { max-width: 58%; padding: 1.1rem 1rem 1.25rem 1.15rem; }
+      .style-body p { font-size: 0.92rem; }
+      .style-tag { margin: 1rem 0 0 1.15rem; }
       .hero-stage { padding: 0.65rem; min-width: 0; }
       .nominal-panel { padding: 1.15rem; min-width: 0; }
       .cert-card {
@@ -1099,7 +1100,7 @@
                 <p class="cc-meta">Лазерная эпиляция · Восковая депиляция · Шугаринг · Абонемент</p>
                 <div class="cc-bar" aria-hidden="true"></div>
                 <p class="cc-rec" id="hc-rec">Дорогая Анна</p>
-                <p class="cc-wish" id="hc-wish">Идеальной гладкости, лёгкости и заботы о себе в новом году — без спешки и ничего лишнего.</p>
+                <p class="cc-wish" id="hc-wish">Подарок, который порадует тебя. А возможно, и меня…</p>
               </div>
 
               <div class="cc-bot">
@@ -1164,15 +1165,15 @@
             <ul class="srv-list">
               <li>
                 Лазерная эпиляция
-                <span>Современный диодный лазер для женщин и мужчин — на любые зоны и комплексы.</span>
+                <span>Гладкость там, где хочется. Волосы там, где нравятся. Деликатно, комфортно и ничего лишнего.</span>
               </li>
               <li>
                 Восковая депиляция
-                <span>Бережное удаление волос тёплым и плёночным воском с уходом за кожей.</span>
+                <span>Спонтанный отпуск, свидание или просто хочется гладкости? Результат за один визит.</span>
               </li>
               <li>
                 Шугаринг
-                <span>Деликатная сахарная депиляция для гладкой и спокойной кожи без раздражений.</span>
+                <span>Сладкое можно. Даже после шести. Деликатная сахарная депиляция для тех, кто любит гладкость.</span>
               </li>
             </ul>
           </div>
@@ -1188,13 +1189,11 @@
 
         <div class="styles-grid">
           <article class="style-card style-card--women">
-            <div class="style-media">
-              <img src="./assets/card-women.jpg" alt="Женское оформление подарочного сертификата Ничего лишнего" width="900" height="760" loading="lazy">
-            </div>
-            <span class="style-tag">Для неё · Бронза</span>
+            <img class="style-char" src="./assets/char-women.png" alt="Женское оформление подарочного сертификата Ничего лишнего" width="730" height="1024" loading="lazy">
+            <span class="style-tag">Для неё</span>
             <div class="style-body">
               <h3>Сертификат для неё</h3>
-              <p>Светлая бетонная фактура и тёплая бронза. Любой из 5 номиналов и персональное поздравление на открытке.</p>
+              <p>Подари ей гладкость, к которой хочется прикасаться.</p>
               <div class="style-noms tabular">
                 <span class="style-nom-chip">5 000 ₽</span>
                 <span class="style-nom-chip">7 500 ₽</span>
@@ -1209,13 +1208,11 @@
           </article>
 
           <article class="style-card style-card--men">
-            <div class="style-media">
-              <img src="./assets/card-men.jpg" alt="Мужское оформление подарочного сертификата Ничего лишнего" width="900" height="760" loading="lazy">
-            </div>
-            <span class="style-tag">Для него · Синий</span>
+            <img class="style-char" src="./assets/char-men.png" alt="Мужское оформление подарочного сертификата Ничего лишнего" width="682" height="1024" loading="lazy">
+            <span class="style-tag">Для него</span>
             <div class="style-body">
               <h3>Сертификат для него</h3>
-              <p>Тёмный архитектурный бетон и сдержанный синий оттенок. Те же 5 номиналов и единые условия на все услуги.</p>
+              <p>Подари ему гладкость. Где именно — пусть решает сам.</p>
               <div class="style-noms tabular">
                 <span class="style-nom-chip">5 000 ₽</span>
                 <span class="style-nom-chip">7 500 ₽</span>
@@ -1265,7 +1262,7 @@
                       <p class="cc-offer tabular" id="ec-offer">Сертификат на 7 500 ₽</p>
                       <div class="cc-bar" aria-hidden="true"></div>
                       <p class="cc-rec" id="ec-rec">Дорогая Анна</p>
-                      <p class="cc-wish" id="ec-wish">Идеальной гладкости, лёгкости и заботы о себе в новом году — без спешки и ничего лишнего.</p>
+                      <p class="cc-wish" id="ec-wish">Подарок, который порадует тебя. А возможно, и меня…</p>
                     </div>
                     <div class="cc-bot">
                       <strong id="ec-from">С теплом, Александр</strong>
@@ -1328,11 +1325,11 @@
               <div class="del-grid">
                 <div class="seg-opt">
                   <input class="visually-hidden" type="radio" name="nl_aud" id="aud-women" value="women" checked>
-                  <label class="seg-lbl" for="aud-women"><span class="sw-dot" style="background:#8C5E3C;border-color:rgba(255,255,255,0.4);"></span>Для неё (бронза)</label>
+                  <label class="seg-lbl" for="aud-women"><span class="sw-dot" style="background:#8C5E3C;border-color:rgba(255,255,255,0.4);"></span>Для неё</label>
                 </div>
                 <div class="seg-opt">
                   <input class="visually-hidden" type="radio" name="nl_aud" id="aud-men" value="men">
-                  <label class="seg-lbl" for="aud-men"><span class="sw-dot" style="background:#4A5568;border-color:rgba(255,255,255,0.4);"></span>Для него (синий)</label>
+                  <label class="seg-lbl" for="aud-men"><span class="sw-dot" style="background:#4A5568;border-color:rgba(255,255,255,0.4);"></span>Для него</label>
                 </div>
               </div>
 
@@ -1377,11 +1374,11 @@
                 </div>
                 <div class="field">
                   <label for="nl-wish">Текст поздравления</label>
-                  <textarea id="nl-wish" name="wish" maxlength="145" placeholder="Идеальной гладкости, лёгкости и заботы о себе в новом году — без спешки и ничего лишнего."></textarea>
+                  <textarea id="nl-wish" name="wish" maxlength="145" placeholder="Подарок, который порадует тебя. А возможно, и меня…"></textarea>
                   <div class="wish-chips">
-                    <button type="button" class="wish-chip" data-wish="С Новым годом! Лёгкости, комфорта и только приятных поводов для заботы о себе.">С Новым годом</button>
-                    <button type="button" class="wish-chip" data-wish="Время для себя, спокойствие и идеальная гладкость — без лишних забот.">Время для себя</button>
-                    <button type="button" class="wish-chip" data-wish="Пусть в новом году останется только то, что радует — и ничего лишнего.">Ничего лишнего</button>
+                    <button type="button" class="wish-chip" data-wish="Подарок, который порадует тебя. А возможно, и меня…">С намёком</button>
+                    <button type="button" class="wish-chip" data-wish="Просто хочу, чтобы у тебя был ещё один повод улыбнуться и сделать что-то приятное для себя.">Повод улыбнуться</button>
+                    <button type="button" class="wish-chip" data-wish="В Новом году, пусть сбываются даже те желания, о которых ты никому не рассказываешь...">Тайные желания</button>
                   </div>
                 </div>
               </div>
@@ -1625,7 +1622,7 @@
       }
     };
 
-    const DEFAULT_WISH = 'Идеальной гладкости, лёгкости и заботы о себе в новом году — без спешки и ничего лишнего.';
+    const DEFAULT_WISH = 'Подарок, который порадует тебя. А возможно, и меня…';
 
     const state = {
       serviceId: 'nom_7500',

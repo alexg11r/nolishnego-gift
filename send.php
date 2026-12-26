@@ -207,7 +207,7 @@ if ($rec === '') {
 $snd = cleanStr((string)($input['snd'] ?? ''), 44);
 $wish = cleanStr((string)($input['wish'] ?? ''), 145);
 if ($wish === '') {
-    $wish = 'Идеальной гладкости, лёгкости и заботы о себе в новом году — без спешки и ничего лишнего.';
+    $wish = 'Подарок, который порадует тебя. А возможно, и меня…';
 }
 
 $channel = cleanStr((string)($input['channel'] ?? 'telegram'), 16);
