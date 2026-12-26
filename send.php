@@ -65,12 +65,10 @@ function getClientIp(): string
     return preg_replace('/[^0-9a-fA-F:.,]/', '', (string)$ip) ?: '0.0.0.0';
 }
 
-// 1. Только POST
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     jsonOut(405, ['ok' => false, 'error' => 'Метод не поддерживается.']);
 }
 
-// 2. CSRF / Same-Origin проверка
 $requestedWith = strtolower((string)($_SERVER['HTTP_X_REQUESTED_WITH'] ?? ''));
 if ($requestedWith !== 'xmlhttprequest') {
     jsonOut(403, ['ok' => false, 'error' => 'Недопустимый источник запроса.']);
@@ -91,7 +89,6 @@ if ($checkUrl !== '' && !empty($allowedHosts)) {
     }
 }
 
-// 3. Читаем JSON (лимит 16 КБ)
 $rawBody = file_get_contents('php://input', false, null, 0, 16385);
 if ($rawBody === false || strlen($rawBody) > 16384) {
     jsonOut(413, ['ok' => false, 'error' => 'Слишком большой объём данных.']);
@@ -101,7 +98,6 @@ if (!is_array($input)) {
     jsonOut(400, ['ok' => false, 'error' => 'Некорректный формат запроса.']);
 }
 
-// 4. Honeypot
 if (trim((string)($input['website'] ?? '')) !== '') {
     jsonOut(200, [
         'ok'            => true,
@@ -112,7 +108,6 @@ if (trim((string)($input['website'] ?? '')) !== '') {
     ]);
 }
 
-// 5. Проверка минимального времени заполнения
 $minFillSec = (int)($cfg['security']['min_fill_seconds'] ?? 2);
 $openedAtMs = (int)($input['opened_at'] ?? 0);
 $nowMs = (int)round(microtime(true) * 1000);
@@ -120,7 +115,6 @@ if ($openedAtMs > 0 && ($nowMs - $openedAtMs) < ($minFillSec * 1000)) {
     jsonOut(429, ['ok' => false, 'error' => 'Слишком быстрая отправка. Повторите через пару секунд.']);
 }
 
-// 6. Приватное хранилище (вне public_html) + rate-limit
 $parentDir = dirname(__DIR__);
 $privateDir = (is_dir($parentDir) && is_writable($parentDir))
     ? ($parentDir . '/nolishnego_private')
@@ -178,7 +172,6 @@ if (random_int(1, 10) === 1 && is_dir($rlDir)) {
     }
 }
 
-// 7. Серверный расчёт и валидация (строго 5 номиналов из config.php)
 $serviceId = cleanStr((string)($input['service_id'] ?? ''), 24);
 if (!isset($cfg['services'][$serviceId])) {
     jsonOut(422, ['ok' => false, 'error' => 'Выберите номинал сертификата.']);
@@ -194,14 +187,16 @@ if (!isset($cfg['audiences'][$audience])) {
     $audience = 'women';
 }
 
-$edition = cleanStr((string)($input['edition'] ?? ($audience === 'men' ? 'graphite' : 'concrete')), 16);
+$defaultEdition = $audience === 'men' ? 'men_concrete' : 'women_concrete';
+$edition = cleanStr((string)($input['edition'] ?? $defaultEdition), 24);
 if (!isset($cfg['editions'][$edition])) {
-    $edition = $audience === 'men' ? 'graphite' : 'concrete';
+    $edition = $defaultEdition;
 }
 
-$ribbon = cleanStr((string)($input['ribbon'] ?? ($audience === 'men' ? 'graphite' : 'bronze')), 16);
+$defaultRibbon = $audience === 'men' ? 'steel' : 'bronze';
+$ribbon = cleanStr((string)($input['ribbon'] ?? $defaultRibbon), 24);
 if (!isset($cfg['ribbons'][$ribbon])) {
-    $ribbon = $audience === 'men' ? 'graphite' : 'bronze';
+    $ribbon = $defaultRibbon;
 }
 
 $rec = cleanStr((string)($input['rec'] ?? ''), 44);
@@ -251,7 +246,6 @@ if (!in_array($deliveryMode, ['now', 'scheduled'], true)) {
 }
 $sendAt = cleanStr((string)($input['send_at'] ?? ''), 32);
 
-// 8. Уникальный номер сертификата
 $orderCode = 'NL-26-' . (string)random_int(1000, 9999);
 
 $order = [
@@ -281,7 +275,8 @@ $order = [
 ];
 
 // =========================================================================
-// Серверный генератор сертификата в стиле nolishnego.ru: PNG 1600x1000 + PDF A5
+// Серверный генератор сертификата с фирменными бетонными текстурами,
+// персонажами и цветами Катерины (#8C5E3C женский / #4A5568 мужской)
 // =========================================================================
 
 function hexToRgb(string $hex): array
@@ -348,13 +343,6 @@ function drawTtfRight($img, float $size, int $rightX, int $y, int $color, string
     @imagettftext($img, $size, 0, (int)round($rightX - $w), $y, $color, $font, $text);
 }
 
-function drawTtfCenter($img, float $size, int $centerX, int $y, int $color, string $font, string $text): void
-{
-    $box = @imagettfbbox($size, 0, $font, $text);
-    $w = $box ? abs($box[2] - $box[0]) : 0;
-    @imagettftext($img, $size, 0, (int)round($centerX - ($w / 2)), $y, $color, $font, $text);
-}
-
 function drawBebasWithRub($img, float $size, int $x, int $y, int $color, string $fontBebas, string $fontRub, string $text): void
 {
     if (strpos($text, '₽') === false) {
@@ -380,7 +368,6 @@ function drawBebasWithRub($img, float $size, int $x, int $y, int $color, string 
 
 function buildA5PdfFromJpeg(string $jpegData, int $imgW, int $imgH): string
 {
-    // A5 landscape: 210mm x 148mm = 595.28 x 419.53 pt
     $pageW = 595.28;
     $pageH = 419.53;
     $marginX = 18.0;
@@ -464,72 +451,116 @@ function renderCertificateFiles(array $order, array $cfg): ?array
     imagesavealpha($img, true);
 
     $palettes = [
-        'concrete' => [
-            'bg1' => '#E8E6E4', 'bg2' => '#D1CFCC',
-            'fg' => '#1D1D1D', 'acc' => '#8C5E3C',
-            'muted' => '#4A4A4A', 'stampBg' => '#1D1D1D', 'stampFg' => '#F5F3F2',
+        'women_concrete' => [
+            'bg1' => '#ECEAE8', 'bg2' => '#D9D7D4',
+            'tex' => __DIR__ . '/assets/concrete-light.jpg',
+            'tint' => '#F5F3F2', 'tintAlpha' => 92,
+            'fg' => '#1D1D1D', 'acc' => '#8C5E3C', 'accText' => '#8C5E3C',
+            'muted' => '#444444', 'badgeBg' => '#8C5E3C', 'badgeFg' => '#F5F3F2',
             'logo' => __DIR__ . '/assets/logo-nolishnego-dark.png',
+            'char' => __DIR__ . '/assets/char-women.png',
         ],
-        'bronze' => [
-            'bg1' => '#956642', 'bg2' => '#5C3A21',
-            'fg' => '#F5F3F2', 'acc' => '#EAD7C5',
-            'muted' => '#E5D5C8', 'stampBg' => '#1D1D1D', 'stampFg' => '#F5F3F2',
+        'women_bronze' => [
+            'bg1' => '#8C5E3C', 'bg2' => '#5C3A21',
+            'tex' => __DIR__ . '/assets/concrete-light.jpg',
+            'tint' => '#734B2E', 'tintAlpha' => 24,
+            'fg' => '#F5F3F2', 'acc' => '#E5D1BE', 'accText' => '#F3E3D3',
+            'muted' => '#EAD9C9', 'badgeBg' => '#1D1D1D', 'badgeFg' => '#F5F3F2',
             'logo' => __DIR__ . '/assets/logo-nolishnego-light.png',
+            'char' => __DIR__ . '/assets/char-women.png',
         ],
-        'graphite' => [
-            'bg1' => '#282828', 'bg2' => '#141414',
-            'fg' => '#F5F3F2', 'acc' => '#C99B74',
-            'muted' => '#C6C6C6', 'stampBg' => '#8C5E3C', 'stampFg' => '#F5F3F2',
+        'men_concrete' => [
+            'bg1' => '#26292E', 'bg2' => '#15171B',
+            'tex' => __DIR__ . '/assets/concrete-dark.jpg',
+            'tint' => '#191C22', 'tintAlpha' => 58,
+            'fg' => '#F5F3F2', 'acc' => '#4A5568', 'accText' => '#A8B8CC',
+            'muted' => '#C6CCD4', 'badgeBg' => '#4A5568', 'badgeFg' => '#F5F3F2',
             'logo' => __DIR__ . '/assets/logo-nolishnego-light.png',
+            'char' => __DIR__ . '/assets/char-men.png',
         ],
-        'espresso' => [
-            'bg1' => '#3B2518', 'bg2' => '#1B110B',
-            'fg' => '#F5F3F2', 'acc' => '#DFC2A7',
-            'muted' => '#D4C3B6', 'stampBg' => '#8C5E3C', 'stampFg' => '#F5F3F2',
+        'men_steel' => [
+            'bg1' => '#4A5568', 'bg2' => '#242B37',
+            'tex' => __DIR__ . '/assets/concrete-dark.jpg',
+            'tint' => '#3A4454', 'tintAlpha' => 26,
+            'fg' => '#F5F3F2', 'acc' => '#CBD5E0', 'accText' => '#DCE4EE',
+            'muted' => '#D4DCE6', 'badgeBg' => '#1A202C', 'badgeFg' => '#F5F3F2',
             'logo' => __DIR__ . '/assets/logo-nolishnego-light.png',
+            'char' => __DIR__ . '/assets/char-men.png',
         ],
     ];
-    $pal = $palettes[$order['edition']] ?? $palettes['concrete'];
+    $pal = $palettes[$order['edition']] ?? $palettes['women_concrete'];
 
-    [$r1, $g1, $b1] = hexToRgb($pal['bg1']);
-    [$r2, $g2, $b2] = hexToRgb($pal['bg2']);
-    for ($y = 0; $y < $h; $y++) {
-        $t = $y / ($h - 1);
-        $r = (int)round($r1 + ($r2 - $r1) * $t);
-        $g = (int)round($g1 + ($g2 - $g1) * $t);
-        $b = (int)round($b1 + ($b2 - $b1) * $t);
-        $col = imagecolorallocate($img, $r, $g, $b);
-        imageline($img, 0, $y, $w, $y, $col);
+    // 1. Фон: реальная бетонная текстура от клиента + фирменный тинт
+    $texDrawn = false;
+    if (!empty($pal['tex']) && is_file($pal['tex'])) {
+        $texImg = @imagecreatefromjpeg($pal['tex']);
+        if ($texImg !== false) {
+            imagecopyresampled($img, $texImg, 0, 0, 0, 0, $w, $h, imagesx($texImg), imagesy($texImg));
+            imagedestroy($texImg);
+            [$tr, $tg, $tb] = hexToRgb($pal['tint']);
+            $cTint = imagecolorallocatealpha($img, $tr, $tg, $tb, (int)$pal['tintAlpha']);
+            imagefilledrectangle($img, 0, 0, $w, $h, $cTint);
+            $texDrawn = true;
+        }
+    }
+    if (!$texDrawn) {
+        [$r1, $g1, $b1] = hexToRgb($pal['bg1']);
+        [$r2, $g2, $b2] = hexToRgb($pal['bg2']);
+        for ($y = 0; $y < $h; $y++) {
+            $t = $y / ($h - 1);
+            $col = imagecolorallocate(
+                $img,
+                (int)round($r1 + ($r2 - $r1) * $t),
+                (int)round($g1 + ($g2 - $g1) * $t),
+                (int)round($b1 + ($b2 - $b1) * $t)
+            );
+            imageline($img, 0, $y, $w, $y, $col);
+        }
+    }
+
+    // 2. Персонаж клиента справа (до нижней линии рамки, оставляя чистую левую зону под текст)
+    if (!empty($pal['char']) && is_file($pal['char'])) {
+        $charImg = @imagecreatefrompng($pal['char']);
+        if ($charImg !== false) {
+            $cw = imagesx($charImg);
+            $ch = imagesy($charImg);
+            $targetH = 870;
+            $targetW = (int)round($cw * ($targetH / $ch));
+            $dstX = $w - $targetW - 58;
+            $dstY = $h - $targetH - 44;
+            imagecopyresampled($img, $charImg, $dstX, $dstY, 0, 0, $targetW, $targetH, $cw, $ch);
+            imagedestroy($charImg);
+        }
     }
 
     [$fr, $fg, $fb] = hexToRgb($pal['fg']);
     [$ar, $ag, $ab] = hexToRgb($pal['acc']);
+    [$atr, $atg, $atb] = hexToRgb($pal['accText']);
     [$mr, $mg, $mb] = hexToRgb($pal['muted']);
-    [$sbr, $sbg, $sbb] = hexToRgb($pal['stampBg']);
-    [$sfr, $sfg, $sfb] = hexToRgb($pal['stampFg']);
+    [$bbr, $bbg, $bbb] = hexToRgb($pal['badgeBg']);
+    [$bfr, $bfg, $bfb] = hexToRgb($pal['badgeFg']);
 
-    $cFg        = imagecolorallocate($img, $fr, $fg, $fb);
-    $cAcc       = imagecolorallocate($img, $ar, $ag, $ab);
-    $cMuted     = imagecolorallocate($img, $mr, $mg, $mb);
-    $cStampBg   = imagecolorallocate($img, $sbr, $sbg, $sbb);
-    $cStampFg   = imagecolorallocate($img, $sfr, $sfg, $sfb);
-    $cLine1     = imagecolorallocatealpha($img, $ar, $ag, $ab, 42);
-    $cLine2     = imagecolorallocatealpha($img, $fr, $fg, $fb, 92);
-    $cWatermark = imagecolorallocatealpha($img, $fr, $fg, $fb, 118);
+    $cFg      = imagecolorallocate($img, $fr, $fg, $fb);
+    $cAcc     = imagecolorallocate($img, $ar, $ag, $ab);
+    $cAccText = imagecolorallocate($img, $atr, $atg, $atb);
+    $cMuted   = imagecolorallocate($img, $mr, $mg, $mb);
+    $cBadgeBg = imagecolorallocate($img, $bbr, $bbg, $bbb);
+    $cBadgeFg = imagecolorallocate($img, $bfr, $bfg, $bfb);
+    $cLine1   = imagecolorallocatealpha($img, $ar, $ag, $ab, 32);
+    $cLine2   = imagecolorallocatealpha($img, $fr, $fg, $fb, 92);
 
-    @imagettftext($img, 320, 0, 1070, 680, $cWatermark, $fontDisplay, $cfg['studio']['mono']);
-
+    // 3. Строгая архитектурная рамка + уголки
     imagesetthickness($img, 2);
-    imagerectangle($img, 44, 44, $w - 44, $h - 44, $cLine1);
+    imagerectangle($img, 42, 42, $w - 42, $h - 42, $cLine1);
     imagesetthickness($img, 1);
-    imagerectangle($img, 58, 58, $w - 58, $h - 58, $cLine2);
+    imagerectangle($img, 54, 54, $w - 54, $h - 54, $cLine2);
 
-    imagesetthickness($img, 4);
+    imagesetthickness($img, 5);
     $corners = [
-        [44, 96, 44, 44, 96, 44],
-        [$w - 96, 44, $w - 44, 44, $w - 44, 96],
-        [44, $h - 96, 44, $h - 44, 96, $h - 44],
-        [$w - 96, $h - 44, $w - 44, $h - 44, $w - 44, $h - 96],
+        [42, 98, 42, 42, 98, 42],
+        [$w - 98, 42, $w - 42, 42, $w - 42, 98],
+        [42, $h - 98, 42, $h - 42, 98, $h - 42],
+        [$w - 98, $h - 42, $w - 42, $h - 42, $w - 42, $h - 98],
     ];
     foreach ($corners as [$x1, $y1, $x2, $y2, $x3, $y3]) {
         imageline($img, $x1, $y1, $x2, $y2, $cAcc);
@@ -537,81 +568,77 @@ function renderCertificateFiles(array $order, array $cfg): ?array
     }
     imagesetthickness($img, 1);
 
+    // 4. Шапка слева: оригинальный логотип nolishnego.ru
     $logoLoaded = false;
     if (!empty($pal['logo']) && is_file($pal['logo'])) {
         $logoImg = @imagecreatefrompng($pal['logo']);
         if ($logoImg !== false) {
             $lw = imagesx($logoImg);
             $lh = imagesy($logoImg);
-            $targetH = 82;
+            $targetH = 78;
             $targetW = (int)round($lw * ($targetH / $lh));
-            imagecopyresampled($img, $logoImg, 108, 96, 0, 0, $targetW, $targetH, $lw, $lh);
+            imagecopyresampled($img, $logoImg, 102, 94, 0, 0, $targetW, $targetH, $lw, $lh);
             imagedestroy($logoImg);
             $logoLoaded = true;
         }
     }
     if (!$logoLoaded) {
-        @imagettftext($img, 54, 0, 108, 160, $cFg, $fontDisplay, $cfg['studio']['brand']);
+        @imagettftext($img, 54, 0, 102, 158, $cFg, $fontDisplay, $cfg['studio']['brand']);
     }
 
-    drawTtfRight($img, 20, $w - 108, 134, $cAcc, $fontBold, 'ПОДАРОЧНЫЙ СЕРТИФИКАТ');
-    drawTtfRight($img, 22, $w - 108, 168, $cFg, $fontMedium, '№ ' . $order['code']);
+    // Бейдж сертификата и номер (левый блок, чтобы не спорить с персонажем справа)
+    imagefilledrectangle($img, 102, 198, 456, 236, $cBadgeBg);
+    @imagettftext($img, 17, 0, 120, 224, $cBadgeFg, $fontBold, 'ПОДАРОЧНЫЙ СЕРТИФИКАТ');
+    @imagettftext($img, 20, 0, 476, 226, $cFg, $fontMedium, '№ ' . $order['code']);
 
-    imageline($img, 108, 212, $w - 108, 212, $cLine1);
-
+    // 5. Номинал крупно (Bebas Neue + ₽ из Manrope)
     $titleUpper = upperUtf8($order['card_title']);
-    $titleSize = fitFontSize(str_replace('₽', 'Р', $titleUpper), $fontDisplay, 86.0, 48.0, 1280);
-    drawBebasWithRub($img, $titleSize, 108, 342, $cFg, $fontDisplay, $fontBold, $titleUpper);
+    $titleSize = fitFontSize(str_replace('₽', 'Р', $titleUpper), $fontDisplay, 82.0, 48.0, 900);
+    drawBebasWithRub($img, $titleSize, 102, 356, $cFg, $fontDisplay, $fontBold, $titleUpper);
 
-    // Строка применимости — прямо на сертификате
-    @imagettftext($img, 20, 0, 108, 386, $cMuted, $fontMedium, 'Лазерная эпиляция · Восковая депиляция · Шугаринг · Оплата абонемента');
+    // Применимость на все услуги и абонементы
+    @imagettftext($img, 19, 0, 102, 400, $cMuted, $fontMedium, 'Лазерная эпиляция · Восковая депиляция · Шугаринг');
+    @imagettftext($img, 18, 0, 102, 430, $cMuted, $fontBody, 'Возможна полная или частичная оплата абонемента');
 
-    imagefilledrectangle($img, 108, 412, 204, 417, $cAcc);
+    // Фирменный акцент-штрих
+    imagefilledrectangle($img, 102, 458, 210, 464, $cAcc);
 
+    // 6. Получатель + поздравление (в чистой левой зоне шириной 840px)
     $recUpper = upperUtf8($order['rec']);
-    $recSize = fitFontSize($recUpper, $fontDisplay, 64.0, 38.0, 1140);
-    @imagettftext($img, $recSize, 0, 108, 510, $cAcc, $fontDisplay, $recUpper);
+    $recSize = fitFontSize($recUpper, $fontDisplay, 60.0, 36.0, 840);
+    @imagettftext($img, $recSize, 0, 102, 550, $cAccText, $fontDisplay, $recUpper);
 
-    $wishLines = wrapTtfLines($order['wish'], $fontBody, 25.0, 1060, 3);
-    $wy = 582;
+    $wishLines = wrapTtfLines($order['wish'], $fontBody, 23.0, 820, 3);
+    $wy = 616;
     foreach ($wishLines as $line) {
-        @imagettftext($img, 25, 0, 108, $wy, $cMuted, $fontBody, $line);
-        $wy += 40;
+        @imagettftext($img, 23, 0, 102, $wy, $cMuted, $fontBody, $line);
+        $wy += 38;
     }
 
-    imageline($img, 108, 760, 1280, 760, $cLine2);
+    // 7. Нижние реквизиты
+    imageline($img, 102, 774, 920, 774, $cLine2);
     $fromLabel = $order['snd'] !== '' ? $order['snd'] : ('Салон ' . $cfg['studio']['brand']);
-    @imagettftext($img, 24, 0, 108, 822, $cFg, $fontMedium, $fromLabel);
+    @imagettftext($img, 22, 0, 102, 826, $cFg, $fontMedium, $fromLabel);
     @imagettftext(
         $img,
-        18,
+        17,
         0,
-        108,
-        864,
+        102,
+        866,
         $cMuted,
         $fontBody,
         $cfg['studio']['city'] . ', ' . $cfg['studio']['metro'] . ' · ' . $cfg['studio']['addr']
     );
     @imagettftext(
         $img,
-        18,
+        17,
         0,
-        108,
+        102,
         898,
         $cMuted,
         $fontBody,
-        $cfg['studio']['phone'] . '  ·  ' . $cfg['studio']['hours'] . '  ·  Действует на все услуги и абонементы'
+        $cfg['studio']['phone'] . '  ·  ' . $cfg['studio']['hours'] . '  ·  nolishnego.ru'
     );
-
-    $sx1 = 1356;
-    $sy1 = 766;
-    $sx2 = 1492;
-    $sy2 = 902;
-    imagefilledrectangle($img, $sx1, $sy1, $sx2, $sy2, $cStampBg);
-    imagesetthickness($img, 2);
-    imagerectangle($img, $sx1 + 8, $sy1 + 8, $sx2 - 8, $sy2 - 8, $cAcc);
-    imagesetthickness($img, 1);
-    drawTtfCenter($img, 54, (int)(($sx1 + $sx2) / 2), $sy1 + 86, $cStampFg, $fontDisplay, $cfg['studio']['mono']);
 
     $parentDir = dirname(__DIR__);
     $tmpDir = (is_dir($parentDir) && is_writable($parentDir))
