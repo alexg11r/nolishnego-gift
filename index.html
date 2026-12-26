@@ -1,0 +1,1904 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Подарочные сертификаты · НИЧЕГО ЛИШНЕГО — салон эпиляции в Москве</title>
+  <meta name="description" content="Именные подарочные сертификаты салона «Ничего лишнего» (Москва, м. Водный стадион): 5 000, 7 500, 10 000, 15 000 и 20 000 ₽. Действуют на лазерную эпиляцию, восковую депиляцию, шугаринг и оплату абонементов.">
+  <link rel="icon" type="image/png" href="./assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    @font-face {
+      font-family: "BebasNeueCyr";
+      src: url("./assets/fonts/BebasNeue-Cyrillic.woff") format("woff");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --concrete: #D9D9D9;
+      --concrete-soft: #E5E4E2;
+      --concrete-line: #C2C0BD;
+      --surface: #F5F3F2;
+      --surface-white: #FFFFFF;
+      --graphite-950: #141414;
+      --graphite-900: #1D1D1D;
+      --graphite-850: #262626;
+      --graphite-800: #333333;
+      --bronze-600: #6E462A;
+      --bronze-500: #8C5E3C;
+      --bronze-400: #A67550;
+      --bronze-200: #E5D1BE;
+      --ink: #1D1D1D;
+      --ink-muted: #525252;
+      --danger: #B42318;
+      --radius: 3px;
+      --font-display: "BebasNeueCyr", "Bebas Neue", "Arial Narrow", sans-serif;
+      --font-body: "Manrope", system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 5.5rem;
+      background: var(--concrete);
+      color: var(--ink);
+      font-family: var(--font-body);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      accent-color: var(--bronze-500);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .cert-card, .cert-card.switching, .env-card-slot,
+      .style-card img, .nom-card, .btn { transition: none !important; transform: none !important; }
+      .env-wrapper.is-open .env-card-slot { transform: translateY(-154px) !important; }
+    }
+
+    body { margin: 0; overflow-x: clip; }
+    [hidden] { display: none !important; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-underline-offset: 0.22em; }
+    ::selection { background: var(--bronze-500); color: var(--surface); }
+    :focus-visible { outline: 2.5px solid var(--bronze-500); outline-offset: 3px; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important; clip-path: inset(50%) !important;
+      overflow: hidden !important; width: 1px !important; height: 1px !important;
+      margin: -1px !important; padding: 0 !important; border: 0 !important; white-space: nowrap !important;
+    }
+
+    .container { width: min(100% - 2rem, 1220px); margin-inline: auto; }
+
+    /* Top utility strip */
+    .top-strip {
+      background: var(--graphite-950);
+      color: #D6D3D0;
+      border-bottom: 1px solid rgba(140, 94, 60, 0.4);
+      padding: 0.5rem 1rem;
+      font-size: 0.8rem;
+      text-align: center;
+      letter-spacing: 0.02em;
+    }
+    .top-strip strong { color: var(--bronze-200); font-weight: 500; }
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(29, 29, 29, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--surface);
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; min-height: 4.5rem;
+    }
+    .brand-link { display: inline-flex; align-items: center; text-decoration: none; flex-shrink: 0; }
+    .brand-link img { height: 34px; width: auto; object-fit: contain; }
+    .header-right { display: flex; align-items: center; gap: 1.25rem; flex-shrink: 0; }
+    .header-meta { display: flex; align-items: center; gap: 1.15rem; font-size: 0.88rem; color: #D9D7D4; }
+    .header-meta a { text-decoration: none; white-space: nowrap; }
+    .header-meta a:hover { color: var(--bronze-200); }
+
+    /* Buttons — 3px radius, bronze & architectural outline */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      min-height: 48px; padding: 0.72rem 1.4rem;
+      border-radius: var(--radius);
+      border: 1px solid transparent;
+      font-family: var(--font-body); font-size: 0.92rem; font-weight: 500;
+      text-decoration: none; text-align: center; cursor: pointer;
+      transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+    }
+    .btn:disabled { opacity: 0.65; cursor: wait; }
+    .btn-primary {
+      background: var(--bronze-600);
+      border-color: var(--bronze-500);
+      color: var(--surface);
+      box-shadow: 0 6px 18px -6px rgba(110, 70, 42, 0.55);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--bronze-500); border-color: var(--bronze-400); }
+    .btn-bronze-soft {
+      background: rgba(140, 94, 60, 0.9);
+      border-color: var(--bronze-500);
+      color: var(--surface-white);
+    }
+    .btn-bronze-soft:hover:not(:disabled) { background: var(--bronze-600); }
+    .btn-outline-dark { background: transparent; border-color: var(--bronze-500); color: var(--ink); }
+    .btn-outline-dark:hover:not(:disabled) { background: var(--bronze-500); color: var(--surface); }
+    .btn-sm { min-height: 40px; padding: 0.48rem 1.1rem; font-size: 0.84rem; }
+
+    /* =====================================================================
+       HERO
+       ===================================================================== */
+    .hero-section {
+      position: relative;
+      padding-block: clamp(2rem, 4.2vw, 3.75rem) clamp(2.8rem, 5vw, 4.5rem);
+      background:
+        linear-gradient(120deg, rgba(24, 24, 24, 0.88) 0%, rgba(34, 34, 34, 0.78) 54%, rgba(20, 20, 20, 0.92) 100%),
+        url("./assets/hero-concrete-bg.jpg") center / cover no-repeat;
+      color: var(--surface);
+      border-bottom: 1px solid var(--graphite-800);
+    }
+
+    .hero-location {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 0.5rem 1.25rem;
+      padding-bottom: 1rem; margin-bottom: 1.35rem;
+      border-bottom: 1px solid rgba(245, 243, 242, 0.14);
+      font-size: 0.82rem; color: #D4D1CE; letter-spacing: 0.03em;
+    }
+    .loc-dot {
+      display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--bronze-500); margin-right: 0.45rem; vertical-align: middle;
+    }
+
+    .hero-head {
+      display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 1.25rem 2.5rem; align-items: end;
+    }
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(2.55rem, 1.8rem + 3.2vw, 4.7rem);
+      font-weight: 400; line-height: 0.98; letter-spacing: 0.03em;
+      text-transform: uppercase; color: var(--surface);
+    }
+    .hero-lead {
+      margin: 0; font-size: clamp(0.94rem, 0.9rem + 0.22vw, 1.05rem);
+      font-weight: 300; color: #DFDCD9; line-height: 1.55; max-width: 48ch;
+    }
+    .hero-services-inline {
+      display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.85rem;
+    }
+    .hs-pill {
+      padding: 0.24rem 0.65rem;
+      border: 1px solid rgba(229, 209, 190, 0.35);
+      background: rgba(29, 29, 29, 0.55);
+      border-radius: var(--radius);
+      font-size: 0.77rem; color: var(--bronze-200);
+    }
+
+    .hero-grid {
+      margin-top: clamp(1.75rem, 3.2vw, 2.5rem);
+      display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: clamp(1.5rem, 3.5vw, 3rem); align-items: center;
+    }
+
+    /* Interactive Certificate Stage */
+    .hero-stage {
+      position: relative;
+      padding: clamp(1rem, 2.4vw, 1.65rem);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(245, 243, 242, 0.16);
+      border-radius: var(--radius);
+      perspective: 1200px;
+      display: flex; flex-direction: column; gap: 0.95rem;
+    }
+    .stage-switch-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
+    }
+    .aud-switch {
+      display: inline-grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      background: rgba(20, 20, 20, 0.75);
+      border: 1px solid rgba(245, 243, 242, 0.22);
+      border-radius: var(--radius);
+      padding: 3px; gap: 3px;
+    }
+    .aud-btn {
+      min-height: 36px; padding: 0.32rem 1rem;
+      border: 0; border-radius: 2px;
+      background: transparent; color: #CFCBC8;
+      font-family: inherit; font-size: 0.82rem; font-weight: 500;
+      cursor: pointer; transition: background-color 160ms ease, color 160ms ease;
+    }
+    .aud-btn[aria-pressed="true"] {
+      background: var(--bronze-500); color: var(--surface-white);
+    }
+    .stage-hint { font-size: 0.77rem; color: #C6C3C0; }
+
+    .cert-card {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      border-radius: 2px;
+      padding: clamp(1.2rem, 4.4cqi, 2rem) clamp(1.35rem, 4.8cqi, 2.25rem);
+      display: flex; flex-direction: column; justify-content: space-between;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), background 320ms ease, border-color 280ms ease;
+      container-type: inline-size;
+      user-select: none; -webkit-user-select: none;
+    }
+    .cert-card.switching { transform: scale(0.98) rotateY(-5deg); }
+
+    /* 4 Brand Editions (2 For Her + 2 For Him) */
+    .cert-card[data-edition="concrete"] {
+      background:
+        radial-gradient(circle at 20% 18%, rgba(255, 255, 255, 0.6) 0%, transparent 52%),
+        linear-gradient(142deg, #EAE8E6 0%, #D5D3D0 60%, #C7C5C2 100%);
+      color: #1D1D1D;
+      border: 1px solid #B5B3B0;
+      box-shadow: 0 28px 56px -18px rgba(0, 0, 0, 0.55);
+      --c-acc: #8C5E3C;
+      --c-muted: #4A4A4A;
+      --c-stamp-bg: #1D1D1D;
+      --c-stamp-fg: #F5F3F2;
+    }
+    .cert-card[data-edition="bronze"] {
+      background:
+        radial-gradient(circle at 82% 16%, rgba(235, 209, 184, 0.24) 0%, transparent 50%),
+        linear-gradient(142deg, #986843 0%, #754C2E 55%, #56361F 100%);
+      color: #F5F3F2;
+      border: 1px solid rgba(229, 209, 190, 0.45);
+      box-shadow: 0 30px 60px -18px rgba(0, 0, 0, 0.65);
+      --c-acc: #EAD7C5;
+      --c-muted: #E6D6C8;
+      --c-stamp-bg: #1D1D1D;
+      --c-stamp-fg: #F5F3F2;
+    }
+    .cert-card[data-edition="graphite"] {
+      background:
+        radial-gradient(circle at 82% 16%, rgba(140, 94, 60, 0.26) 0%, transparent 48%),
+        linear-gradient(145deg, #2B2B2B 0%, #191919 60%, #111111 100%);
+      color: #F5F3F2;
+      border: 1px solid rgba(140, 94, 60, 0.68);
+      box-shadow: 0 32px 64px -18px rgba(0, 0, 0, 0.78);
+      --c-acc: #CC9D76;
+      --c-muted: #C4C2BF;
+      --c-stamp-bg: #8C5E3C;
+      --c-stamp-fg: #F5F3F2;
+    }
+    .cert-card[data-edition="espresso"] {
+      background:
+        radial-gradient(circle at 80% 18%, rgba(201, 155, 116, 0.22) 0%, transparent 50%),
+        linear-gradient(145deg, #3D2719 0%, #24160E 60%, #160D08 100%);
+      color: #F5F3F2;
+      border: 1px solid rgba(223, 194, 167, 0.45);
+      box-shadow: 0 32px 64px -18px rgba(0, 0, 0, 0.76);
+      --c-acc: #DFC2A7;
+      --c-muted: #D2C1B3;
+      --c-stamp-bg: #8C5E3C;
+      --c-stamp-fg: #F5F3F2;
+    }
+
+    .cert-card .logo-for-dark { display: none; }
+    .cert-card .logo-for-light { display: block; }
+    .cert-card[data-edition="bronze"] .logo-for-dark,
+    .cert-card[data-edition="graphite"] .logo-for-dark,
+    .cert-card[data-edition="espresso"] .logo-for-dark { display: block; }
+    .cert-card[data-edition="bronze"] .logo-for-light,
+    .cert-card[data-edition="graphite"] .logo-for-light,
+    .cert-card[data-edition="espresso"] .logo-for-light { display: none; }
+
+    .cc-sheen {
+      position: absolute; inset: 0; pointer-events: none; z-index: 4;
+      background: radial-gradient(circle at var(--mx, 74%) var(--my, 24%), rgba(255, 255, 255, 0.24) 0%, transparent 50%);
+      mix-blend-mode: soft-light;
+    }
+    .cc-frame {
+      position: absolute; inset: 10px; width: calc(100% - 20px); height: calc(100% - 20px);
+      pointer-events: none; z-index: 1; color: var(--c-acc);
+    }
+    .cc-wm {
+      position: absolute; right: 6%; top: 18%; z-index: 1; pointer-events: none;
+      font-family: var(--font-display); font-size: clamp(4.8rem, 26cqi, 9rem);
+      line-height: 0.85; opacity: 0.06; color: currentColor;
+    }
+    .cc-stamp {
+      position: absolute; right: clamp(14px, 4.5cqi, 28px); bottom: clamp(14px, 5cqi, 28px);
+      width: clamp(36px, 10cqi, 54px); height: clamp(36px, 10cqi, 54px);
+      background: var(--c-stamp-bg); color: var(--c-stamp-fg);
+      border: 1px solid var(--c-acc);
+      display: grid; place-items: center; z-index: 3; pointer-events: none;
+      font-family: var(--font-display); font-size: clamp(0.85rem, 3.4cqi, 1.35rem);
+      letter-spacing: 0.04em;
+    }
+    #env-cert-card .cc-stamp { display: none; }
+    #env-cert-card .cc-bot { padding-right: 0; }
+
+    .cc-top, .cc-mid, .cc-bot { position: relative; z-index: 3; }
+    .cc-top {
+      display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
+      padding-bottom: clamp(0.4rem, 1.5cqi, 0.65rem);
+      border-bottom: 1px solid color-mix(in srgb, var(--c-acc) 35%, transparent);
+    }
+    .cc-logo-img { height: clamp(16px, 5cqi, 26px); width: auto; object-fit: contain; }
+    .cc-badge {
+      font-size: clamp(0.48rem, 1.45cqi, 0.65rem); font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--c-acc); white-space: nowrap;
+    }
+    .cc-offer {
+      margin: 0.12rem 0 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 5.5cqi, 2.55rem);
+      line-height: 1.02; letter-spacing: 0.025em; text-transform: uppercase;
+      max-width: 88%;
+    }
+    .cc-meta {
+      margin: 0.18rem 0 0; font-size: clamp(0.58rem, 1.72cqi, 0.78rem);
+      color: var(--c-muted); line-height: 1.3; max-width: 86%;
+    }
+    .cc-bar {
+      width: clamp(28px, 8cqi, 46px); height: 2px; background: var(--c-acc);
+      margin-top: clamp(0.32rem, 1.2cqi, 0.5rem);
+    }
+    .cc-rec {
+      margin: clamp(0.28rem, 1.05cqi, 0.45rem) 0 0;
+      font-family: var(--font-display);
+      font-size: clamp(0.95rem, 3.8cqi, 1.75rem);
+      letter-spacing: 0.03em; line-height: 1.05; color: var(--c-acc);
+      text-transform: uppercase;
+    }
+    .cc-wish {
+      margin: 0.14rem 0 0; font-size: clamp(0.58rem, 1.7cqi, 0.78rem);
+      line-height: 1.35; color: var(--c-muted); max-width: 78%;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .cc-bot {
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 0.6rem;
+      padding-right: clamp(2.8rem, 11cqi, 4rem);
+      font-size: clamp(0.54rem, 1.55cqi, 0.72rem); color: var(--c-muted);
+    }
+
+    /* Right Hero Panel: 5 Nominals Picker */
+    .nominal-panel {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--concrete-line);
+      border-radius: var(--radius);
+      padding: clamp(1.3rem, 2.6vw, 1.9rem);
+      box-shadow: 0 24px 54px -20px rgba(0, 0, 0, 0.45);
+    }
+    .panel-title {
+      margin: 0; font-family: var(--font-display);
+      font-size: 1.95rem; font-weight: 400; letter-spacing: 0.03em;
+      text-transform: uppercase; line-height: 1.05; color: var(--ink);
+    }
+    .panel-sub { margin: 0.35rem 0 0; font-size: 0.87rem; color: var(--ink-muted); }
+
+    .nom-grid {
+      margin-top: 1.05rem;
+      display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+    .nom-btn {
+      grid-column: span 2;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 0.12rem;
+      text-align: left; min-height: 58px; padding: 0.6rem 0.8rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--concrete-line);
+      background: var(--surface-white); color: var(--ink);
+      font-family: inherit; cursor: pointer;
+      transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+    }
+    .nom-btn.nom-wide { grid-column: span 3; }
+    .nom-btn:hover { border-color: var(--bronze-500); }
+    .nom-btn[aria-pressed="true"] {
+      background: var(--graphite-900);
+      border-color: var(--graphite-900);
+      color: var(--surface);
+    }
+    .nom-btn strong {
+      font-family: var(--font-display); font-size: 1.48rem; font-weight: 400;
+      letter-spacing: 0.03em; line-height: 1;
+    }
+    .nom-btn span { font-size: 0.72rem; color: var(--ink-muted); line-height: 1.2; }
+    .nom-btn[aria-pressed="true"] span { color: var(--bronze-200); }
+
+    .nom-preview {
+      margin-top: 0.95rem; padding: 0.9rem 1rem;
+      background: #ECEAE7; border-left: 3px solid var(--bronze-500);
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+    .nom-preview h3 {
+      margin: 0; font-family: var(--font-display); font-size: 1.35rem;
+      font-weight: 400; letter-spacing: 0.03em; text-transform: uppercase;
+    }
+    .nom-preview p { margin: 0.28rem 0 0; font-size: 0.85rem; color: var(--ink-muted); line-height: 1.48; }
+
+    .panel-actions { margin-top: 1.05rem; display: flex; flex-direction: column; gap: 0.5rem; }
+
+    /* =====================================================================
+       UNIVERSAL COVERAGE & FOR HER / FOR HIM VISUAL SHOWCASE
+       ===================================================================== */
+    .coverage-section {
+      padding-block: clamp(3.25rem, 6vw, 5rem);
+      background: var(--concrete);
+    }
+    .sec-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+      gap: 0.75rem 2rem;
+    }
+    .sec-h2 {
+      margin: 0; font-family: var(--font-display);
+      font-size: clamp(2.1rem, 1.5rem + 2.3vw, 3.4rem);
+      font-weight: 400; letter-spacing: 0.03em; text-transform: uppercase;
+      line-height: 1; color: var(--ink);
+    }
+    .sec-note { margin: 0; max-width: 50ch; font-size: 0.92rem; color: var(--ink-muted); }
+
+    /* Services & Abonement Block */
+    .services-strip {
+      margin-top: 1.75rem;
+      display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      gap: 1.15rem;
+    }
+    .services-box {
+      background: var(--surface);
+      border: 1px solid var(--concrete-line);
+      border-radius: var(--radius);
+      padding: 1.45rem 1.55rem;
+    }
+    .services-box h3 {
+      margin: 0; font-family: var(--font-display); font-size: 1.6rem;
+      font-weight: 400; letter-spacing: 0.03em; text-transform: uppercase;
+      color: var(--ink);
+    }
+    .srv-list {
+      margin: 1rem 0 0; padding: 0; list-style: none;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+    .srv-list li {
+      padding: 0.9rem 1rem;
+      background: var(--surface-white);
+      border: 1px solid var(--concrete-line);
+      border-top: 3px solid var(--bronze-500);
+      border-radius: var(--radius);
+      font-size: 0.9rem; font-weight: 600; color: var(--ink);
+      display: flex; flex-direction: column; gap: 0.25rem;
+    }
+    .srv-list li span {
+      font-size: 0.78rem; font-weight: 400; color: var(--ink-muted); line-height: 1.38;
+    }
+
+    .abon-box {
+      background: var(--graphite-900);
+      color: var(--surface);
+      border: 1px solid var(--graphite-800);
+      border-left: 4px solid var(--bronze-500);
+      border-radius: var(--radius);
+      padding: 1.45rem 1.55rem;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 0.8rem;
+    }
+    .abon-box h3 {
+      margin: 0; font-family: var(--font-display); font-size: 1.6rem;
+      font-weight: 400; letter-spacing: 0.03em; text-transform: uppercase;
+      color: var(--bronze-200);
+    }
+    .abon-box p { margin: 0; font-size: 0.9rem; color: #DCDBD8; line-height: 1.55; }
+
+    /* Two Visual Styles: For Her vs For Him (same 5 nominals) */
+    .styles-grid {
+      margin-top: 1.5rem;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+    .style-card {
+      position: relative; overflow: hidden;
+      border-radius: var(--radius);
+      background: var(--graphite-900);
+      color: var(--surface);
+      min-height: 410px;
+      display: flex; flex-direction: column;
+      border: 1px solid rgba(29, 29, 29, 0.16);
+      box-shadow: 0 16px 38px -16px rgba(0, 0, 0, 0.36);
+    }
+    .style-media { position: absolute; inset: 0; z-index: 1; }
+    .style-media img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center top;
+      transition: transform 450ms ease;
+    }
+    .style-card:hover .style-media img { transform: scale(1.03); }
+    .style-media::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(20, 20, 20, 0.08) 0%, rgba(20, 20, 20, 0.42) 50%, rgba(20, 20, 20, 0.94) 100%);
+    }
+    .style-tag {
+      position: relative; z-index: 2; align-self: flex-start;
+      margin: 1rem 0 0 1.2rem; padding: 0.28rem 0.72rem;
+      background: rgba(29, 29, 29, 0.82); border: 1px solid rgba(245, 243, 242, 0.3);
+      border-radius: var(--radius);
+      font-size: 0.75rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .style-body {
+      position: relative; z-index: 2; margin-top: auto;
+      padding: 1.4rem 1.45rem 1.5rem;
+      display: flex; flex-direction: column; gap: 0.85rem;
+    }
+    .style-body h3 {
+      margin: 0; font-family: var(--font-display);
+      font-size: clamp(1.85rem, 1.5rem + 1vw, 2.45rem);
+      font-weight: 400; letter-spacing: 0.03em; text-transform: uppercase;
+      line-height: 1; color: var(--surface-white);
+    }
+    .style-body p { margin: 0; font-size: 0.9rem; font-weight: 300; color: #E2DFDC; line-height: 1.48; max-width: 44ch; }
+    .style-noms {
+      display: flex; flex-wrap: wrap; gap: 0.38rem;
+    }
+    .style-nom-chip {
+      padding: 0.2rem 0.55rem; border-radius: 2px;
+      background: rgba(245, 243, 242, 0.12);
+      border: 1px solid rgba(245, 243, 242, 0.25);
+      font-size: 0.76rem; color: var(--bronze-200);
+    }
+
+    /* =====================================================================
+       CONSTRUCTOR & ORDER FORM
+       ===================================================================== */
+    .studio-section {
+      padding-block: clamp(3.5rem, 6.5vw, 5.5rem);
+      background: var(--concrete-soft);
+      border-top: 1px solid var(--concrete-line);
+      border-bottom: 1px solid var(--concrete-line);
+    }
+
+    .studio-grid {
+      margin-top: clamp(1.85rem, 3.5vw, 2.75rem);
+      display: grid; grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+      gap: clamp(1.75rem, 4vw, 3.5rem); align-items: start;
+    }
+    .env-col { position: sticky; top: 5.5rem; display: flex; flex-direction: column; gap: 1rem; }
+
+    .env-stage {
+      position: relative;
+      padding: 7.25rem 1.25rem 1.5rem;
+      border-radius: var(--radius);
+      background:
+        radial-gradient(circle at 50% 20%, rgba(140, 94, 60, 0.16) 0%, transparent 60%),
+        linear-gradient(160deg, #2B2B2B 0%, #1B1B1B 100%);
+      border: 1px solid var(--graphite-800);
+      overflow: hidden; min-height: 470px;
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+    }
+
+    .env-wrapper { position: relative; width: min(100%, 460px); height: 285px; perspective: 1100px; }
+    .env-back {
+      position: absolute; inset: 0; border-radius: 3px;
+      background: #141414;
+      box-shadow: 0 28px 54px -18px rgba(0, 0, 0, 0.65);
+      transition: background-color 260ms ease;
+    }
+    .env-wrapper[data-ribbon="bronze"] .env-back { background: #5B3920; }
+    .env-wrapper[data-ribbon="concrete"] .env-back { background: #8E8C89; }
+    .env-wrapper[data-ribbon="espresso"] .env-back { background: #362113; }
+
+    .env-card-slot {
+      position: absolute; left: 14px; right: 14px; bottom: 16px;
+      transform: translateY(-28px);
+      transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 2;
+    }
+    .env-wrapper.is-open .env-card-slot { transform: translateY(-154px); }
+
+    .env-front {
+      position: absolute; inset: 0; border-radius: 3px; z-index: 3; pointer-events: none;
+      background: linear-gradient(180deg, transparent 38%, #222222 38%);
+      overflow: hidden;
+    }
+    .env-front::before {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 68%;
+      background: linear-gradient(160deg, #2D2D2D 0%, #191919 100%);
+      clip-path: polygon(0 0, 50% 42%, 100% 0, 100% 100%, 0 100%);
+      transition: background 260ms ease;
+    }
+    .env-front::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 54px; height: 20px;
+      background: linear-gradient(180deg, #A06E49, #744B2D);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32);
+    }
+
+    .env-wrapper[data-ribbon="bronze"] .env-front { background: linear-gradient(180deg, transparent 38%, #7D5233 38%); }
+    .env-wrapper[data-ribbon="bronze"] .env-front::before { background: linear-gradient(160deg, #8F5E3B 0%, #633F24 100%); }
+    .env-wrapper[data-ribbon="bronze"] .env-front::after { background: linear-gradient(180deg, #EFE2D5, #CDB39B); }
+
+    .env-wrapper[data-ribbon="concrete"] .env-front { background: linear-gradient(180deg, transparent 38%, #B2B0AD 38%); }
+    .env-wrapper[data-ribbon="concrete"] .env-front::before { background: linear-gradient(160deg, #C4C2BF 0%, #9E9C99 100%); }
+    .env-wrapper[data-ribbon="concrete"] .env-front::after { background: linear-gradient(180deg, #2D2D2D, #181818); }
+
+    .env-wrapper[data-ribbon="espresso"] .env-front { background: linear-gradient(180deg, transparent 38%, #4C2F1C 38%); }
+    .env-wrapper[data-ribbon="espresso"] .env-front::before { background: linear-gradient(160deg, #5B3922 0%, #382112 100%); }
+    .env-wrapper[data-ribbon="espresso"] .env-front::after { background: linear-gradient(180deg, #E8D5C2, #C5A689); }
+
+    .env-seal {
+      position: absolute; left: 50%; bottom: 38px; transform: translateX(-50%);
+      width: 52px; height: 52px; border-radius: 2px; z-index: 4;
+      background: var(--graphite-900);
+      border: 1.5px solid var(--bronze-200);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
+      display: grid; place-items: center;
+      font-family: var(--font-display); font-size: 1.25rem; letter-spacing: 0.05em;
+      color: var(--surface); pointer-events: none;
+    }
+
+    .controls-box {
+      background: var(--surface); border: 1px solid var(--concrete-line);
+      border-radius: var(--radius); padding: 1rem 1.1rem;
+      display: flex; flex-direction: column; gap: 0.85rem;
+    }
+    .ctrl-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.55rem; }
+    .ctrl-label { font-size: 0.8rem; font-weight: 600; color: var(--ink-muted); min-width: 108px; }
+    .swatch-row { display: flex; flex-wrap: wrap; gap: 0.4rem; flex: 1; }
+    .sw-btn {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      min-height: 36px; padding: 0.28rem 0.72rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--concrete-line);
+      background: var(--surface-white); color: var(--ink);
+      font-family: inherit; font-size: 0.79rem; cursor: pointer;
+    }
+    .sw-btn[aria-pressed="true"] {
+      border-color: var(--bronze-500);
+      background: var(--graphite-900); color: var(--surface); font-weight: 500;
+    }
+    .sw-dot { width: 12px; height: 12px; border-radius: 2px; border: 1px solid rgba(0, 0, 0, 0.25); flex-shrink: 0; }
+    .preview-note { font-size: 0.78rem; color: var(--ink-muted); line-height: 1.45; }
+
+    /* Order Form */
+    .order-form {
+      background: var(--surface); border: 1px solid var(--concrete-line);
+      border-radius: var(--radius); padding: clamp(1.35rem, 2.8vw, 2.15rem);
+      display: flex; flex-direction: column; gap: 1.45rem;
+    }
+    .of-set { border: 0; padding: 0; margin: 0; min-width: 0; }
+    .of-set + .of-set { padding-top: 1.3rem; border-top: 1px solid var(--concrete-line); }
+    .of-set > legend {
+      font-family: var(--font-display); font-size: 1.65rem; font-weight: 400;
+      letter-spacing: 0.03em; text-transform: uppercase; color: var(--ink);
+      padding: 0; margin-bottom: 0.85rem; width: 100%;
+    }
+    .group-sub {
+      font-size: 0.76rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--bronze-600);
+      margin: 0.85rem 0 0.45rem;
+    }
+    .group-sub:first-of-type { margin-top: 0; }
+
+    .opt-grid-5 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.55rem; }
+    .opt-item { position: relative; grid-column: span 2; }
+    .opt-item.opt-span-3 { grid-column: span 3; }
+    .opt-lbl {
+      display: flex; flex-direction: column; gap: 0.14rem;
+      padding: 0.72rem 0.85rem; border-radius: var(--radius); min-height: 62px;
+      border: 1px solid var(--concrete-line); background: var(--surface-white);
+      cursor: pointer; transition: border-color 150ms ease, background-color 150ms ease;
+    }
+    .opt-lbl strong { font-family: var(--font-display); font-size: 1.45rem; font-weight: 400; letter-spacing: 0.03em; color: var(--ink); line-height: 1; }
+    .opt-lbl span { font-size: 0.75rem; color: var(--ink-muted); font-weight: 500; }
+    .opt-item input:checked + .opt-lbl {
+      border-color: var(--bronze-500);
+      background: rgba(140, 94, 60, 0.1);
+      box-shadow: inset 3px 0 0 var(--bronze-500);
+    }
+    .opt-item input:checked + .opt-lbl span { color: var(--bronze-600); }
+    .opt-item input:focus-visible + .opt-lbl { outline: 2.5px solid var(--bronze-500); outline-offset: 2px; }
+
+    .f-col { display: flex; flex-direction: column; gap: 0.9rem; }
+    .f-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; }
+    .field { display: flex; flex-direction: column; gap: 0.3rem; }
+    .field label { font-size: 0.84rem; font-weight: 600; color: var(--ink); }
+    .field input, .field textarea {
+      width: 100%; font: inherit; font-size: max(1rem, 1em); min-height: 46px;
+      padding: 0.65rem 0.85rem; border-radius: var(--radius);
+      border: 1px solid #BDBAB6; background: var(--surface-white); color: var(--ink);
+    }
+    .field textarea { min-height: 78px; resize: vertical; }
+    .field :is(input, textarea):is(:user-invalid, .user-invalid-fallback) {
+      border-color: var(--danger); background: #FEF3F2;
+    }
+    .error-msg { display: none; font-size: 0.8rem; color: var(--danger); }
+    .field :is(input, textarea):is(:user-invalid, .user-invalid-fallback) + .error-msg { display: block; }
+
+    .wish-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.25rem; }
+    .wish-chip {
+      min-height: 34px; padding: 0.28rem 0.7rem; border-radius: var(--radius);
+      border: 1px solid var(--concrete-line); background: var(--surface-white);
+      color: var(--ink); font-family: inherit; font-size: 0.79rem; cursor: pointer;
+    }
+    .wish-chip:hover { border-color: var(--bronze-500); color: var(--bronze-600); }
+
+    .chan-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+    .del-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+    .seg-opt { position: relative; }
+    .seg-lbl {
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      min-height: 44px; padding: 0.48rem 0.7rem; border-radius: var(--radius);
+      border: 1px solid var(--concrete-line); background: var(--surface-white);
+      color: var(--ink-muted); font-size: 0.84rem; font-weight: 500; cursor: pointer;
+    }
+    .seg-opt input:checked + .seg-lbl {
+      background: var(--graphite-900); border-color: var(--graphite-900); color: var(--surface);
+    }
+    .seg-opt input:focus-visible + .seg-lbl { outline: 2.5px solid var(--bronze-500); outline-offset: 2px; }
+
+    .form-err-box {
+      padding: 0.85rem 1rem; border-radius: var(--radius);
+      background: #FEF3F2; border: 1px solid #FECDCA;
+      color: var(--danger); font-size: 0.88rem; line-height: 1.45;
+    }
+
+    .trust-pills { display: flex; flex-direction: column; align-items: center; gap: 0.45rem; text-align: center; }
+    .tp-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; }
+    .tp-item {
+      padding: 0.24rem 0.6rem; border-radius: var(--radius);
+      border: 1px solid var(--concrete-line); background: var(--surface-white);
+      font-size: 0.72rem; font-weight: 500; color: var(--ink-muted);
+    }
+    .tp-note { font-size: 0.75rem; color: var(--ink-muted); line-height: 1.45; }
+
+    /* =====================================================================
+       FAQ, TRUST & REVIEWS
+       ===================================================================== */
+    .trust-section {
+      padding-block: clamp(3.25rem, 6vw, 5.25rem);
+      background: var(--concrete);
+    }
+    .tf-split {
+      display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: clamp(1.75rem, 4.5vw, 3.75rem); align-items: start;
+    }
+    .tf-info-card {
+      background: var(--surface);
+      border: 1px solid var(--concrete-line);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.6rem;
+      display: flex; flex-direction: column; gap: 1rem;
+    }
+    .tf-info-card h3 {
+      margin: 0; font-family: var(--font-display); font-size: 1.7rem;
+      font-weight: 400; letter-spacing: 0.03em; text-transform: uppercase;
+    }
+    .tf-checklist {
+      margin: 0; padding: 0; list-style: none;
+      display: flex; flex-direction: column; gap: 0.65rem;
+    }
+    .tf-checklist li {
+      position: relative; padding-left: 1.35rem; font-size: 0.9rem; color: var(--ink);
+    }
+    .tf-checklist li::before {
+      content: ""; position: absolute; left: 0; top: 0.55em;
+      width: 8px; height: 8px; background: var(--bronze-500);
+    }
+
+    .faq-list { margin-top: 1.4rem; border-top: 1px solid var(--concrete-line); }
+    .faq-list details { border-bottom: 1px solid var(--concrete-line); }
+    .faq-list summary {
+      list-style: none; display: flex; justify-content: space-between; align-items: center;
+      gap: 1rem; padding: 1.05rem 0; font-size: 1rem; font-weight: 500; color: var(--ink);
+      cursor: pointer;
+    }
+    .faq-list summary::-webkit-details-marker { display: none; }
+    .faq-plus {
+      font-size: 1.45rem; font-weight: 300; line-height: 1; color: var(--bronze-500);
+      transition: transform 200ms ease; flex-shrink: 0;
+    }
+    .faq-list details[open] .faq-plus { transform: rotate(45deg); }
+    .faq-list p { margin: 0 0 1.05rem; font-size: 0.9rem; color: var(--ink-muted); line-height: 1.6; }
+
+    .metrics-bar {
+      margin-top: clamp(2.5rem, 4.5vw, 3.5rem);
+      padding: 1rem 1.35rem;
+      background: var(--graphite-900); color: var(--surface);
+      border-radius: var(--radius);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 1.5rem;
+      font-size: 0.88rem;
+    }
+    .metrics-bar strong { color: var(--bronze-200); font-weight: 600; }
+
+    .reviews-grid {
+      margin-top: 1.15rem;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .rev-card {
+      padding: 1.25rem 1.3rem; border-radius: var(--radius);
+      background: var(--surface); border: 1px solid var(--concrete-line);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 0.85rem;
+    }
+    .rev-card p { margin: 0; font-size: 0.89rem; color: var(--ink); line-height: 1.55; }
+    .rev-meta {
+      font-size: 0.76rem; color: var(--ink-muted);
+      display: flex; justify-content: space-between; gap: 0.5rem;
+      padding-top: 0.65rem; border-top: 1px solid #E2DFDC;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: #1F1F1F; color: #CFCBC8;
+      padding-block: 2.5rem;
+      border-top: 1px solid #333333;
+    }
+    .footer-grid {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start;
+      gap: 1.5rem 2.5rem;
+    }
+    .footer-brand img { height: 34px; width: auto; }
+    .footer-legal { margin: 0.75rem 0 0; font-size: 0.78rem; color: #9A9895; line-height: 1.55; max-width: 38ch; }
+    .footer-contacts { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.9rem; }
+    .footer-contacts a { text-decoration: none; color: var(--surface); }
+    .footer-contacts a:hover { color: var(--bronze-200); }
+    .footer-socials { display: flex; align-items: center; gap: 0.65rem; margin-top: 0.45rem; }
+    .soc-pill {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.38rem 0.85rem; border-radius: var(--radius);
+      background: var(--bronze-500); color: var(--surface);
+      font-size: 0.78rem; font-weight: 500; text-decoration: none;
+    }
+    .soc-pill:hover { background: var(--bronze-600); }
+
+    /* Native Modal Dialog */
+    dialog.order-dialog {
+      padding: 0; border: 1px solid var(--concrete-line);
+      border-radius: var(--radius); max-width: 490px; width: calc(100% - 2rem);
+      background: var(--surface); color: var(--ink);
+      box-shadow: 0 36px 84px rgba(0, 0, 0, 0.45);
+    }
+    dialog.order-dialog:modal { overscroll-behavior: contain; }
+    dialog.order-dialog::backdrop {
+      overflow: hidden;
+      overscroll-behavior: contain;
+      background: rgba(20, 20, 20, 0.68);
+      backdrop-filter: blur(5px);
+    }
+    .dlg-inner { padding: 1.5rem 1.6rem 1.65rem; display: flex; flex-direction: column; gap: 1rem; }
+    .dlg-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+    .dlg-title {
+      margin: 0; font-family: var(--font-display);
+      font-size: 1.85rem; font-weight: 400; letter-spacing: 0.03em;
+      text-transform: uppercase; color: var(--ink); line-height: 1.05;
+    }
+    .dlg-close {
+      width: 36px; height: 36px; border-radius: var(--radius); flex-shrink: 0;
+      border: 1px solid var(--concrete-line); background: var(--surface-white);
+      color: var(--ink); font-size: 1.3rem; cursor: pointer; display: grid; place-items: center;
+    }
+    .dlg-close:hover { background: var(--graphite-900); color: var(--surface); }
+    .dlg-summary {
+      padding: 0.9rem 1rem; border-radius: var(--radius);
+      background: var(--surface-white); border: 1px solid var(--concrete-line);
+      display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.88rem;
+    }
+    .dlg-sum-row { display: flex; justify-content: space-between; gap: 0.75rem; color: var(--ink-muted); }
+    .dlg-sum-row strong { color: var(--ink); font-weight: 600; text-align: right; }
+    .dlg-sum-total { padding-top: 0.5rem; margin-top: 0.25rem; border-top: 1px solid var(--concrete-line); font-size: 0.98rem; }
+    .dlg-sum-total strong { color: var(--bronze-600); }
+    .dlg-steps { margin: 0; padding-left: 1.15rem; font-size: 0.86rem; color: var(--ink-muted); line-height: 1.55; display: flex; flex-direction: column; gap: 0.35rem; }
+    .dlg-steps strong { color: var(--ink); }
+    .dlg-test-badge {
+      padding: 0.65rem 0.85rem; border-radius: var(--radius);
+      background: #F4EBE3; border: 1px solid var(--bronze-500);
+      font-size: 0.79rem; color: var(--bronze-600); line-height: 1.45;
+    }
+
+    /* Mobile Sticky CTA */
+    .mobile-sticky {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+      padding: 0.65rem 1rem calc(0.65rem + env(safe-area-inset-bottom));
+      background: rgba(29, 29, 29, 0.96); backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(140, 94, 60, 0.55);
+      color: var(--surface);
+      display: none; align-items: center; justify-content: space-between; gap: 0.75rem;
+      transform: translateY(110%); transition: transform 220ms ease;
+    }
+    .mobile-sticky.is-visible { transform: translateY(0); }
+    .ms-info strong { display: block; font-size: 0.84rem; color: var(--surface); line-height: 1.2; }
+    .ms-info span { display: block; font-size: 0.75rem; color: var(--bronze-200); }
+
+    @media (max-width: 960px) {
+      .hero-head, .hero-grid, .services-strip, .styles-grid, .studio-grid, .tf-split, .reviews-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .srv-list { grid-template-columns: minmax(0, 1fr); }
+      .env-col { position: static; }
+      .header-meta { display: none; }
+    }
+    @media (max-width: 768px) {
+      .mobile-sticky { display: flex; }
+      body { padding-bottom: 70px; }
+    }
+    @media (max-width: 640px) {
+      .container { width: calc(100% - 1.5rem); }
+      .brand-link img { height: 24px; }
+      .header-right .btn-sm { padding: 0.4rem 0.75rem; font-size: 0.76rem; white-space: nowrap; }
+      .hero-title { font-size: 2.35rem; }
+      .f-2, .del-grid { grid-template-columns: minmax(0, 1fr); }
+      .nom-grid, .opt-grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nom-btn, .nom-btn.nom-wide, .opt-item, .opt-item.opt-span-3 { grid-column: span 1; }
+      .nom-btn:last-child, .opt-item:last-child { grid-column: 1 / -1; }
+      .style-card { min-height: 360px; }
+      .hero-stage { padding: 0.65rem; min-width: 0; }
+      .nominal-panel { padding: 1.15rem; min-width: 0; }
+      .cert-card {
+        aspect-ratio: auto; min-height: 222px; gap: 0.5rem;
+        padding: 1rem 1.05rem 1.1rem;
+      }
+      .cc-offer, .cc-meta { max-width: 100%; }
+      .cc-wish { max-width: 80%; }
+      .cc-bot { flex-wrap: wrap; gap: 0.35rem; padding-right: 3.8rem; }
+      .env-stage { padding: 8rem 0.75rem 1.15rem; min-height: 430px; }
+      .env-wrapper { height: 235px; }
+      .env-card-slot { left: 10px; right: 10px; bottom: 14px; }
+      .env-wrapper.is-open .env-card-slot { transform: translateY(-160px); }
+      #env-cert-card { min-height: 192px; gap: 0.4rem; padding: 0.95rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-strip">
+    Онлайн-сертификаты «Ничего лишнего» · <strong>На все услуги салона и оплату абонементов · PNG + PDF A5</strong>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link" aria-label="Ничего лишнего — наверх">
+        <img src="./assets/logo-nolishnego-light.png" alt="Ничего лишнего — салон лазерной эпиляции" width="1264" height="247">
+      </a>
+      <div class="header-right">
+        <nav class="header-meta" aria-label="Контакты и переход на основной сайт">
+          <a href="tel:+79017050205" class="tabular">+7 (901) 705-02-05</a>
+          <a href="https://nolishnego.ru" target="_blank" rel="noopener">nolishnego.ru</a>
+        </nav>
+        <a href="#cert-studio" class="btn btn-primary btn-sm">Оформить сертификат</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-location">
+          <span><i class="loc-dot" aria-hidden="true"></i>Москва · м. Водный стадион · ул. Смольная, д. 2, БЦ «Смола», офис 318</span>
+          <span>Ежедневно 10:00–22:00 · Для женщин и мужчин</span>
+        </div>
+
+        <div class="hero-head">
+          <h1 class="hero-title">Подарочные сертификаты на все услуги салона</h1>
+          <div>
+            <p class="hero-lead">Универсальные сертификаты на сумму от 5 000 до 20 000 ₽. Одинаковые условия для женщин и мужчин — отличается только визуальное оформление. Можно полностью или частично оплатить абонемент.</p>
+            <div class="hero-services-inline">
+              <span class="hs-pill">Лазерная эпиляция</span>
+              <span class="hs-pill">Восковая депиляция</span>
+              <span class="hs-pill">Шугаринг</span>
+              <span class="hs-pill">Оплата абонемента</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-stage">
+            <div class="stage-switch-row">
+              <div class="aud-switch" role="group" aria-label="Выбор визуального оформления">
+                <button type="button" class="aud-btn" data-aud="women" aria-pressed="true">Для неё</button>
+                <button type="button" class="aud-btn" data-aud="men" aria-pressed="false">Для него</button>
+              </div>
+              <span class="stage-hint">Одинаковые номиналы · разное оформление</span>
+            </div>
+
+            <article class="cert-card" id="hero-cert-card" data-edition="concrete" aria-label="Образец подарочного сертификата Ничего лишнего">
+              <div class="cc-sheen" aria-hidden="true"></div>
+              <svg class="cc-frame" viewBox="0 0 400 250" preserveAspectRatio="none" fill="none" stroke="currentColor" aria-hidden="true">
+                <rect x="1.5" y="1.5" width="397" height="247" stroke-width="0.9" stroke-opacity="0.48"/>
+                <rect x="7" y="7" width="386" height="236" stroke-width="0.45" stroke-opacity="0.24"/>
+                <path d="M1.5 16V1.5H16M384 1.5h14.5V16M1.5 234v14.5H16M384 248.5h14.5V234" stroke-width="2" stroke-opacity="0.9"/>
+              </svg>
+              <div class="cc-wm" aria-hidden="true">НЛ</div>
+              <div class="cc-stamp" aria-hidden="true">НЛ</div>
+
+              <div class="cc-top">
+                <img class="cc-logo-img logo-for-dark" src="./assets/logo-nolishnego-light.png" alt="" width="1264" height="247">
+                <img class="cc-logo-img logo-for-light" src="./assets/logo-nolishnego-dark.png" alt="" width="1264" height="247">
+                <span class="cc-badge tabular" id="hc-badge">ОБРАЗЕЦ · ДЛЯ НЕЁ</span>
+              </div>
+
+              <div class="cc-mid">
+                <p class="cc-offer tabular" id="hc-offer">Сертификат на 7 500 ₽</p>
+                <p class="cc-meta">Лазерная эпиляция · Восковая депиляция · Шугаринг · Абонемент</p>
+                <div class="cc-bar" aria-hidden="true"></div>
+                <p class="cc-rec" id="hc-rec">Дорогая Анна</p>
+                <p class="cc-wish" id="hc-wish">Идеальной гладкости, лёгкости и заботы о себе в новом году — без спешки и ничего лишнего.</p>
+              </div>
+
+              <div class="cc-bot">
+                <span id="hc-from">С теплом, Александр</span>
+                <span class="tabular">№ присваивается после оплаты</span>
+              </div>
+            </article>
+          </div>
+
+          <aside class="nominal-panel" aria-label="Быстрый выбор номинала">
+            <h2 class="panel-title">Выберите номинал</h2>
+            <p class="panel-sub">5 универсальных номиналов — действуют на все процедуры и абонементы.</p>
+
+            <div class="nom-grid" role="group" aria-label="Номиналы сертификатов">
+              <button type="button" class="nom-btn" data-quick-id="nom_5000" aria-pressed="false">
+                <strong class="tabular">5 000 ₽</strong>
+                <span>Универсальный старт</span>
+              </button>
+              <button type="button" class="nom-btn" data-quick-id="nom_7500" aria-pressed="true">
+                <strong class="tabular">7 500 ₽</strong>
+                <span>Популярный выбор</span>
+              </button>
+              <button type="button" class="nom-btn" data-quick-id="nom_10000" aria-pressed="false">
+                <strong class="tabular">10 000 ₽</strong>
+                <span>Несколько визитов</span>
+              </button>
+              <button type="button" class="nom-btn nom-wide" data-quick-id="nom_15000" aria-pressed="false">
+                <strong class="tabular">15 000 ₽</strong>
+                <span>На курс процедур или абонемент</span>
+              </button>
+              <button type="button" class="nom-btn nom-wide" data-quick-id="nom_20000" aria-pressed="false">
+                <strong class="tabular">20 000 ₽</strong>
+                <span>Максимальный · курс и абонемент</span>
+              </button>
+            </div>
+
+            <div class="nom-preview">
+              <h3 id="np-title" class="tabular">Сертификат на 7 500 ₽</h3>
+              <p id="np-desc">Получатель сам выберет лазерную эпиляцию, восковую депиляцию, шугаринг или использует сумму в счёт абонемента.</p>
+            </div>
+
+            <div class="panel-actions">
+              <a href="#cert-studio" class="btn btn-primary" style="width:100%;">Собрать именной сертификат</a>
+              <a href="#conditions" class="btn btn-outline-dark btn-sm" style="width:100%;">Условия и варианты оформления</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALL SERVICES + ABONEMENT + FOR HER / FOR HIM VISUAL STYLES -->
+    <section id="conditions" class="coverage-section">
+      <div class="container">
+        <div class="sec-head">
+          <h2 class="sec-h2">Один сертификат — все услуги салона</h2>
+          <p class="sec-note">Не нужно угадывать зоны и способ эпиляции. Для женщин и мужчин номиналы и условия полностью одинаковые — отличается только оформление.</p>
+        </div>
+
+        <div class="services-strip">
+          <div class="services-box">
+            <h3>На что можно потратить сертификат</h3>
+            <ul class="srv-list">
+              <li>
+                Лазерная эпиляция
+                <span>Современный диодный лазер для женщин и мужчин — на любые зоны и комплексы.</span>
+              </li>
+              <li>
+                Восковая депиляция
+                <span>Бережное удаление волос тёплым и плёночным воском с уходом за кожей.</span>
+              </li>
+              <li>
+                Шугаринг
+                <span>Деликатная сахарная депиляция для гладкой и спокойной кожи без раздражений.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="abon-box">
+            <div>
+              <h3>Полная или частичная оплата абонемента</h3>
+              <p style="margin-top:0.55rem;">Сертификатом любого номинала — от 5 000 до 20 000 ₽ — можно оплатить абонемент на курс процедур целиком либо внести его в счёт стоимости абонемента.</p>
+            </div>
+            <p style="font-size:0.82rem;color:var(--bronze-200);">Если визит стоит меньше номинала, остаток суммы сохраняется на следующие посещения.</p>
+          </div>
+        </div>
+
+        <div class="styles-grid">
+          <!-- VISUAL SLOT WOMEN: assets/card-women.jpg (заменим на картинку от Катерины) -->
+          <article class="style-card">
+            <div class="style-media">
+              <img src="./assets/card-women.jpg" alt="Женское оформление подарочного сертификата Ничего лишнего" width="700" height="1059" loading="lazy">
+            </div>
+            <span class="style-tag">Визуальное оформление · Для неё</span>
+            <div class="style-body">
+              <h3>Сертификат для неё</h3>
+              <p>Светлый архитектурный бетон или тёплая бронза. Выберите любой из 5 номиналов и добавьте персональное поздравление.</p>
+              <div class="style-noms tabular">
+                <span class="style-nom-chip">5 000 ₽</span>
+                <span class="style-nom-chip">7 500 ₽</span>
+                <span class="style-nom-chip">10 000 ₽</span>
+                <span class="style-nom-chip">15 000 ₽</span>
+                <span class="style-nom-chip">20 000 ₽</span>
+              </div>
+              <div>
+                <button type="button" class="btn btn-bronze-soft btn-sm" data-pick-aud="women">Оформить для неё</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- VISUAL SLOT MEN: assets/card-men.jpg (заменим на картинку от Катерины) -->
+          <article class="style-card">
+            <div class="style-media">
+              <img src="./assets/card-men.jpg" alt="Мужское оформление подарочного сертификата Ничего лишнего" width="700" height="1056" loading="lazy">
+            </div>
+            <span class="style-tag">Визуальное оформление · Для него</span>
+            <div class="style-body">
+              <h3>Сертификат для него</h3>
+              <p>Сдержанный графит или тёмный эспрессо — строго, без лишних деталей. Те же 5 номиналов и единые условия на все услуги.</p>
+              <div class="style-noms tabular">
+                <span class="style-nom-chip">5 000 ₽</span>
+                <span class="style-nom-chip">7 500 ₽</span>
+                <span class="style-nom-chip">10 000 ₽</span>
+                <span class="style-nom-chip">15 000 ₽</span>
+                <span class="style-nom-chip">20 000 ₽</span>
+              </div>
+              <div>
+                <button type="button" class="btn btn-bronze-soft btn-sm" data-pick-aud="men">Оформить для него</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONSTRUCTOR + ORDER FORM -->
+    <section id="cert-studio" class="studio-section">
+      <div class="container">
+        <div class="sec-head">
+          <h2 class="sec-h2">Конструктор именного сертификата</h2>
+          <p class="sec-note">Выберите оформление «Для неё» или «Для него», номинал и подпись — сразу после оплаты пришлём готовый PNG и PDF A5 с уникальным номером.</p>
+        </div>
+
+        <div class="studio-grid">
+          <div class="env-col">
+            <div class="env-stage">
+              <div class="env-wrapper is-open" id="env-wrapper" data-ribbon="bronze">
+                <div class="env-back"></div>
+                <div class="env-card-slot">
+                  <article class="cert-card" id="env-cert-card" data-edition="concrete" aria-label="Предпросмотр именного сертификата">
+                    <div class="cc-sheen" aria-hidden="true"></div>
+                    <svg class="cc-frame" viewBox="0 0 400 250" preserveAspectRatio="none" fill="none" stroke="currentColor" aria-hidden="true">
+                      <rect x="1.5" y="1.5" width="397" height="247" stroke-width="0.9" stroke-opacity="0.45"/>
+                      <rect x="7" y="7" width="386" height="236" stroke-width="0.45" stroke-opacity="0.24"/>
+                    </svg>
+                    <div class="cc-stamp" aria-hidden="true">НЛ</div>
+                    <div class="cc-top">
+                      <img class="cc-logo-img logo-for-dark" src="./assets/logo-nolishnego-light.png" alt="" width="1264" height="247">
+                      <img class="cc-logo-img logo-for-light" src="./assets/logo-nolishnego-dark.png" alt="" width="1264" height="247">
+                      <span class="cc-badge tabular" id="ec-badge">ОБРАЗЕЦ · ДЛЯ НЕЁ</span>
+                    </div>
+                    <div class="cc-mid">
+                      <p class="cc-offer tabular" id="ec-offer">Сертификат на 7 500 ₽</p>
+                      <div class="cc-bar" aria-hidden="true"></div>
+                      <p class="cc-rec" id="ec-rec">Дорогая Анна</p>
+                      <p class="cc-wish" id="ec-wish">Идеальной гладкости, лёгкости и заботы о себе в новом году — без спешки и ничего лишнего.</p>
+                    </div>
+                    <div class="cc-bot">
+                      <span id="ec-from">С теплом, Александр</span>
+                      <span>Все услуги и абонементы</span>
+                    </div>
+                  </article>
+                </div>
+                <div class="env-front"></div>
+                <div class="env-seal" aria-hidden="true">НЛ</div>
+              </div>
+            </div>
+
+            <div class="controls-box">
+              <div class="ctrl-row">
+                <span class="ctrl-label">Оформление</span>
+                <div class="swatch-row" role="group" aria-label="Женское или мужское оформление">
+                  <button type="button" class="sw-btn" data-aud="women" aria-pressed="true">Для неё</button>
+                  <button type="button" class="sw-btn" data-aud="men" aria-pressed="false">Для него</button>
+                </div>
+              </div>
+
+              <div class="ctrl-row">
+                <span class="ctrl-label">Оттенок карты</span>
+                <div class="swatch-row" role="group" aria-label="Оттенок сертификата">
+                  <button type="button" class="sw-btn" data-ed="concrete" aria-pressed="true"><span class="sw-dot" style="background:#D9D9D9;"></span>Бетон</button>
+                  <button type="button" class="sw-btn" data-ed="bronze" aria-pressed="false"><span class="sw-dot" style="background:#8C5E3C;"></span>Бронза</button>
+                  <button type="button" class="sw-btn" data-ed="graphite" aria-pressed="false"><span class="sw-dot" style="background:#1D1D1D;"></span>Графит</button>
+                  <button type="button" class="sw-btn" data-ed="espresso" aria-pressed="false"><span class="sw-dot" style="background:#3B2518;"></span>Эспрессо</button>
+                </div>
+              </div>
+
+              <div class="ctrl-row">
+                <span class="ctrl-label">Конверт</span>
+                <div class="swatch-row" role="group" aria-label="Цвет конверта на превью">
+                  <button type="button" class="sw-btn" data-rib="bronze" aria-pressed="true"><span class="sw-dot" style="background:#7D5233;"></span>Бронза</button>
+                  <button type="button" class="sw-btn" data-rib="concrete" aria-pressed="false"><span class="sw-dot" style="background:#B2B0AD;"></span>Бетон</button>
+                  <button type="button" class="sw-btn" data-rib="graphite" aria-pressed="false"><span class="sw-dot" style="background:#1F1F1F;"></span>Графит</button>
+                  <button type="button" class="sw-btn" data-rib="espresso" aria-pressed="false"><span class="sw-dot" style="background:#4C2F1C;"></span>Эспрессо</button>
+                </div>
+              </div>
+
+              <div class="ctrl-row" style="padding-top:0.5rem;border-top:1px solid var(--concrete-line);">
+                <button type="button" id="toggle-env-btn" class="btn btn-outline-dark btn-sm">Сложить в конверт</button>
+                <span class="preview-note">Финальный PNG и PDF A5 с уникальным номером пришлём сразу после оплаты.</span>
+              </div>
+            </div>
+          </div>
+
+          <form id="cert-form" class="order-form" method="post" action="./send.php" novalidate>
+            <!-- Honeypot -->
+            <div class="visually-hidden" aria-hidden="true">
+              <label for="nl-website">Ваш сайт</label>
+              <input type="text" id="nl-website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+
+            <fieldset class="of-set">
+              <legend>1. Номинал и оформление</legend>
+
+              <p class="group-sub">Для кого оформление</p>
+              <div class="del-grid">
+                <div class="seg-opt">
+                  <input class="visually-hidden" type="radio" name="nl_aud" id="aud-women" value="women" checked>
+                  <label class="seg-lbl" for="aud-women">Для неё (женское оформление)</label>
+                </div>
+                <div class="seg-opt">
+                  <input class="visually-hidden" type="radio" name="nl_aud" id="aud-men" value="men">
+                  <label class="seg-lbl" for="aud-men">Для него (мужское оформление)</label>
+                </div>
+              </div>
+
+              <p class="group-sub">Выберите номинал сертификата</p>
+              <div class="opt-grid-5">
+                <div class="opt-item">
+                  <input class="visually-hidden" type="radio" name="nl_pkg" id="opt-nom_5000" value="nom_5000">
+                  <label class="opt-lbl" for="opt-nom_5000"><strong class="tabular">5 000 ₽</strong><span>Все услуги</span></label>
+                </div>
+                <div class="opt-item">
+                  <input class="visually-hidden" type="radio" name="nl_pkg" id="opt-nom_7500" value="nom_7500" checked>
+                  <label class="opt-lbl" for="opt-nom_7500"><strong class="tabular">7 500 ₽</strong><span>Популярный</span></label>
+                </div>
+                <div class="opt-item">
+                  <input class="visually-hidden" type="radio" name="nl_pkg" id="opt-nom_10000" value="nom_10000">
+                  <label class="opt-lbl" for="opt-nom_10000"><strong class="tabular">10 000 ₽</strong><span>На несколько визитов</span></label>
+                </div>
+                <div class="opt-item opt-span-3">
+                  <input class="visually-hidden" type="radio" name="nl_pkg" id="opt-nom_15000" value="nom_15000">
+                  <label class="opt-lbl" for="opt-nom_15000"><strong class="tabular">15 000 ₽</strong><span>На курс или оплату абонемента</span></label>
+                </div>
+                <div class="opt-item opt-span-3">
+                  <input class="visually-hidden" type="radio" name="nl_pkg" id="opt-nom_20000" value="nom_20000">
+                  <label class="opt-lbl" for="opt-nom_20000"><strong class="tabular">20 000 ₽</strong><span>Максимальный номинал · курс и абонемент</span></label>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="of-set">
+              <legend>2. Подпись на сертификате</legend>
+              <div class="f-col">
+                <div class="f-2">
+                  <div class="field">
+                    <label for="nl-rec">Кому адресовано</label>
+                    <input type="text" id="nl-rec" name="rec" placeholder="Дорогая Анна" maxlength="44" required enterkeyhint="next">
+                    <div class="error-msg">Укажите имя получателя для сертификата.</div>
+                  </div>
+                  <div class="field">
+                    <label for="nl-snd">От кого (необязательно)</label>
+                    <input type="text" id="nl-snd" name="snd" placeholder="С теплом, Александр" maxlength="44" enterkeyhint="next">
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="nl-wish">Текст поздравления</label>
+                  <textarea id="nl-wish" name="wish" maxlength="145" placeholder="Идеальной гладкости, лёгкости и заботы о себе в новом году — без спешки и ничего лишнего."></textarea>
+                  <div class="wish-chips">
+                    <button type="button" class="wish-chip" data-wish="С Новым годом! Лёгкости, комфорта и только приятных поводов для заботы о себе.">С Новым годом</button>
+                    <button type="button" class="wish-chip" data-wish="Время для себя, спокойствие и идеальная гладкость — без лишних забот.">Время для себя</button>
+                    <button type="button" class="wish-chip" data-wish="Пусть в новом году останется только то, что радует — и ничего лишнего.">Ничего лишнего</button>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="of-set">
+              <legend>3. Куда прислать готовый файл</legend>
+              <div class="f-col">
+                <div class="chan-grid" role="group" aria-label="Канал получения сертификата">
+                  <div class="seg-opt">
+                    <input class="visually-hidden" type="radio" name="nl_chan" id="ch-tg" value="telegram" checked>
+                    <label class="seg-lbl" for="ch-tg">Telegram</label>
+                  </div>
+                  <div class="seg-opt">
+                    <input class="visually-hidden" type="radio" name="nl_chan" id="ch-wa" value="whatsapp">
+                    <label class="seg-lbl" for="ch-wa">WhatsApp</label>
+                  </div>
+                  <div class="seg-opt">
+                    <input class="visually-hidden" type="radio" name="nl_chan" id="ch-em" value="email">
+                    <label class="seg-lbl" for="ch-em">Email</label>
+                  </div>
+                </div>
+
+                <div class="f-2">
+                  <div class="field">
+                    <label for="nl-phone">Ваш телефон</label>
+                    <input type="tel" id="nl-phone" name="phone" required autocomplete="tel" inputmode="tel" placeholder="+7 999 000-00-00" pattern="[\+\d\s\-\(\)]{10,22}" enterkeyhint="next">
+                    <div class="error-msg">Введите корректный номер телефона.</div>
+                  </div>
+                  <div class="field" id="nl-tg-wrap">
+                    <label for="nl-tg">@ник в Telegram (если есть)</label>
+                    <input type="text" id="nl-tg" name="tg_handle" placeholder="@username" maxlength="36" autocapitalize="none" spellcheck="false">
+                  </div>
+                  <div class="field" id="nl-email-wrap" hidden>
+                    <label for="nl-email">Ваш Email для PDF</label>
+                    <input type="email" id="nl-email" name="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="name@mail.ru">
+                    <div class="error-msg">Введите корректный email.</div>
+                  </div>
+                </div>
+
+                <div class="del-grid">
+                  <div class="seg-opt">
+                    <input class="visually-hidden" type="radio" name="nl_del" id="del-now" value="now" checked>
+                    <label class="seg-lbl" for="del-now">Сразу после оплаты</label>
+                  </div>
+                  <div class="seg-opt">
+                    <input class="visually-hidden" type="radio" name="nl_del" id="del-sched" value="scheduled">
+                    <label class="seg-lbl" for="del-sched">К определённой дате</label>
+                  </div>
+                </div>
+
+                <div id="nl-sched-row" class="field" hidden>
+                  <label for="nl-send-at">Дата и время вручения (МСК)</label>
+                  <input type="datetime-local" id="nl-send-at" name="send_at" value="2026-12-31T20:00">
+                </div>
+              </div>
+            </fieldset>
+
+            <div id="form-error" class="form-err-box" role="alert" hidden></div>
+
+            <button type="submit" id="nl-submit" class="btn btn-primary tabular" style="width:100%;min-height:54px;font-size:1rem;">Оформить сертификат · 7 500 ₽</button>
+
+            <div class="trust-pills">
+              <div class="tp-row">
+                <span class="tp-item">Оплата по СБП после подтверждения</span>
+                <span class="tp-item">PNG для мессенджера + PDF A5</span>
+                <span class="tp-item">На все услуги и абонементы</span>
+              </div>
+              <span class="tp-note">Нажимая «Оформить сертификат», вы соглашаетесь на обработку контактных данных для оформления заказа.</span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ & REAL STUDIO TRUST -->
+    <section class="trust-section">
+      <div class="container">
+        <div class="tf-split">
+          <div class="tf-info-card">
+            <h3>Условия сертификата</h3>
+            <ul class="tf-checklist">
+              <li><strong>Номиналы:</strong> 5 000, 7 500, 10 000, 15 000 и 20 000 ₽.</li>
+              <li><strong>Все услуги салона:</strong> лазерная эпиляция, восковая депиляция и шугаринг.</li>
+              <li><strong>Абонементы:</strong> можно полностью или частично оплатить любой абонемент.</li>
+              <li><strong>Для женщин и мужчин:</strong> условия и номиналы единые, отличается только дизайн открытки.</li>
+              <li><strong>Два формата файла:</strong> чёткий PNG для мессенджера и PDF A5 для печати.</li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 class="sec-h2">Ответы на вопросы</h2>
+            <div class="faq-list">
+              <details name="faq" open>
+                <summary>Как происходит оплата и когда придёт сертификат? <span class="faq-plus" aria-hidden="true">+</span></summary>
+                <p>Вы отправляете заявку на сайте за пару минут. Администратор связывается с вами в Telegram или WhatsApp, отправляет реквизиты СБП и сразу после оплаты присылает готовую именную открытку в PNG и PDF A5 с уникальным номером.</p>
+              </details>
+              <details name="faq">
+                <summary>На какие услуги и абонементы действует сертификат? <span class="faq-plus" aria-hidden="true">+</span></summary>
+                <p>На абсолютно все услуги салона «Ничего лишнего»: лазерную эпиляцию, восковую депиляцию и шугаринг. Также сертификатом можно полностью или частично оплатить любой абонемент.</p>
+              </details>
+              <details name="faq">
+                <summary>Отличаются ли условия для мужчин и женщин? <span class="faq-plus" aria-hidden="true">+</span></summary>
+                <p>Нет, номиналы (5 000, 7 500, 10 000, 15 000 и 20 000 ₽) и правила использования полностью одинаковые. Отличается только визуальное оформление сертификата — светлое женское или сдержанное мужское.</p>
+              </details>
+              <details name="faq">
+                <summary>Где находится салон и как получатель запишется на визит? <span class="faq-plus" aria-hidden="true">+</span></summary>
+                <p>Москва, м. Водный стадион, ул. Смольная, д. 2, БЦ «Смола», офис 318. На самом сертификате указаны адрес, телефон и уникальный номер — достаточно написать нам в Telegram или позвонить.</p>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <div class="metrics-bar">
+          <span><strong>Награда «Хорошее место»</strong> · 90+ оценок на Яндексе</span>
+          <span>Лазер · Воск · Шугаринг для женщин и мужчин</span>
+          <span>м. Водный стадион · БЦ «Смола», оф. 318</span>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="rev-card">
+            <p>«Подарил сертификат жене, очень переживал, что не понравится. Но всё прошло идеально — мастер Екатерина смогла подобрать ключик к супруге, теперь ходит с удовольствием».</p>
+            <div class="rev-meta"><span>Отзыв о подарке</span><span>Яндекс Карты</span></div>
+          </article>
+          <article class="rev-card">
+            <p>«Всё аккуратно, очень приятная владелица-мастер и главное — хороший результат после эпиляции. После первого раза сразу взяла сертификат на серию посещений».</p>
+            <div class="rev-meta"><span>Постоянная гостья</span><span>Яндекс Карты</span></div>
+          </article>
+          <article class="rev-card">
+            <p>«Прошла курс лазерной эпиляции — эффект на 100%, безболезненно и спокойно. Очень рада, что больше не нужно тратить время на бритву».</p>
+            <div class="rev-meta"><span>Лариса С.</span><span>Яндекс Карты</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="order-dialog" class="order-dialog" closedby="any" aria-labelledby="dlg-title">
+    <div class="dlg-inner">
+      <div class="dlg-head">
+        <h1 id="dlg-title" class="dlg-title">Заявка принята</h1>
+        <button type="button" class="dlg-close" id="dlg-close-btn" aria-label="Закрыть окно">&times;</button>
+      </div>
+      <div class="dlg-summary" id="dlg-summary"></div>
+      <div id="dlg-test-note" class="dlg-test-badge" hidden>
+        Режим предпросмотра: на боевом хостинге заявки с готовой именной открыткой PNG и PDF A5 сразу приходят в Telegram-бот салона.
+      </div>
+      <ol class="dlg-steps">
+        <li>Администратор свяжется с вами в выбранном мессенджере и отправит реквизиты для оплаты по <strong>СБП</strong>.</li>
+        <li>Сразу после оплаты вы получите готовую именную открытку в <strong>PNG</strong> (для мессенджера) и <strong>PDF A5</strong> (для печати) с уникальным номером.</li>
+      </ol>
+      <a id="dlg-contact-btn" class="btn btn-primary" style="width:100%;" target="_blank" rel="noopener" hidden>Написать в Telegram для оплаты</a>
+      <button type="button" id="dlg-ok-btn" class="btn btn-outline-dark btn-sm" style="width:100%;">Закрыть</button>
+    </div>
+  </dialog>
+
+  <aside class="mobile-sticky" id="mobile-sticky" aria-label="Быстрый переход к оформлению">
+    <div class="ms-info">
+      <strong id="ms-title">Сертификат на 7 500 ₽</strong>
+      <span class="tabular" id="ms-price">7 500 ₽ · Для неё · PNG + PDF</span>
+    </div>
+    <a href="#cert-studio" class="btn btn-primary btn-sm">Оформить</a>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="https://nolishnego.ru" target="_blank" rel="noopener" aria-label="Основной сайт Ничего лишнего">
+          <img src="./assets/logo-nolishnego-light.png" alt="Ничего лишнего — салон лазерной эпиляции" width="1264" height="247">
+        </a>
+        <p class="footer-legal">
+          © Ничего лишнего, 2024–2026<br>
+          ИП Анохина Екатерина Юрьевна · ИНН 780242159030 · ОГРН 324774600640490
+        </p>
+      </div>
+      <div class="footer-contacts">
+        <a href="tel:+79017050205" class="tabular" style="font-weight:600;font-size:1.05rem;">8 901 705 02 05</a>
+        <span>Ежедневно 10:00–22:00</span>
+        <span>Москва, м. Водный стадион, ул. Смольная, д. 2, БЦ «Смола», офис 318</span>
+        <div class="footer-socials">
+          <a href="https://t.me/nolishnego" target="_blank" rel="noopener" class="soc-pill">Telegram</a>
+          <a href="https://max.ru/u/f9LHodD0cOJol3cC7i5qAkzyrR1DLflVVJq6106BwBkoACPtfSDs5T3uzSE" target="_blank" rel="noopener" class="soc-pill">MAX</a>
+          <a href="https://nolishnego.ru" target="_blank" rel="noopener" class="soc-pill" style="background:#333333;">Основной сайт</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const FORM_OPENED_AT = Date.now();
+
+    // 5 универсальных номиналов (синхронизированы с config.php)
+    const NOMINALS = [
+      {
+        id: 'nom_5000',
+        title: 'Сертификат на 5 000 ₽',
+        desc: 'Универсальный подарок для знакомства с салоном: лазерная эпиляция, воск, шугаринг или первый взнос в счёт абонемента.',
+        price: 5000
+      },
+      {
+        id: 'nom_7500',
+        title: 'Сертификат на 7 500 ₽',
+        desc: 'Популярный номинал — хватит на полноценный визит с несколькими зонами или частичную оплату абонемента.',
+        price: 7500
+      },
+      {
+        id: 'nom_10000',
+        title: 'Сертификат на 10 000 ₽',
+        desc: 'Несколько комфортных визитов на любые услуги салона (лазер, воск, шугаринг) либо оплата абонемента.',
+        price: 10000
+      },
+      {
+        id: 'nom_15000',
+        title: 'Сертификат на 15 000 ₽',
+        desc: 'Солидный подарок на курс процедур или абонемент — получатель сам выбирает удобный формат и зоны.',
+        price: 15000
+      },
+      {
+        id: 'nom_20000',
+        title: 'Сертификат на 20 000 ₽',
+        desc: 'Максимальный номинал для полного курса процедур или оплаты абонемента на выгодных условиях салона.',
+        price: 20000
+      }
+    ];
+
+    const AUD_DEFAULTS = {
+      women: {
+        label: 'Для неё',
+        badge: 'ОБРАЗЕЦ · ДЛЯ НЕЁ',
+        ed: 'concrete',
+        rib: 'bronze',
+        recPlaceholder: 'Дорогая Анна',
+        sndPlaceholder: 'С теплом, Александр'
+      },
+      men: {
+        label: 'Для него',
+        badge: 'ОБРАЗЕЦ · ДЛЯ НЕГО',
+        ed: 'graphite',
+        rib: 'graphite',
+        recPlaceholder: 'Дорогой Дмитрий',
+        sndPlaceholder: 'С теплом, Екатерина'
+      }
+    };
+
+    const DEFAULT_WISH = 'Идеальной гладкости, лёгкости и заботы о себе в новом году — без спешки и ничего лишнего.';
+
+    const state = {
+      serviceId: 'nom_7500',
+      audience: 'women',
+      ed: 'concrete',
+      rib: 'bronze',
+      isOpen: true,
+      recInput: '',
+      sndInput: '',
+      wish: DEFAULT_WISH
+    };
+
+    const rub = (n) => new Intl.NumberFormat('ru-RU').format(n) + ' ₽';
+    const currentNom = () => NOMINALS.find((x) => x.id === state.serviceId) || NOMINALS[1];
+
+    const heroCard = document.getElementById('hero-cert-card');
+    const envCard = document.getElementById('env-cert-card');
+    const envWrap = document.getElementById('env-wrapper');
+    const recInputEl = document.getElementById('nl-rec');
+    const sndInputEl = document.getElementById('nl-snd');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function pulseCard() {
+      if (reduced) return;
+      heroCard.classList.add('switching');
+      setTimeout(() => heroCard.classList.remove('switching'), 180);
+    }
+
+    function setAudience(aud, withPulse = true) {
+      if (!AUD_DEFAULTS[aud]) return;
+      state.audience = aud;
+      state.ed = AUD_DEFAULTS[aud].ed;
+      state.rib = AUD_DEFAULTS[aud].rib;
+      const rad = document.getElementById(`aud-${aud}`);
+      if (rad) rad.checked = true;
+      if (withPulse) pulseCard();
+      sync();
+    }
+
+    function sync() {
+      const p = currentNom();
+      const a = AUD_DEFAULTS[state.audience];
+
+      heroCard.dataset.edition = state.ed;
+      envCard.dataset.edition = state.ed;
+      envWrap.dataset.ribbon = state.rib;
+      envWrap.classList.toggle('is-open', state.isOpen);
+
+      recInputEl.placeholder = a.recPlaceholder;
+      sndInputEl.placeholder = a.sndPlaceholder;
+
+      const recText = state.recInput || a.recPlaceholder;
+      const sndText = state.sndInput || a.sndPlaceholder;
+
+      document.getElementById('hc-badge').textContent = a.badge;
+      document.getElementById('hc-offer').textContent = p.title;
+      document.getElementById('hc-rec').textContent = recText;
+      document.getElementById('hc-wish').textContent = state.wish;
+      document.getElementById('hc-from').textContent = sndText;
+
+      document.getElementById('ec-badge').textContent = a.badge;
+      document.getElementById('ec-offer').textContent = p.title;
+      document.getElementById('ec-rec').textContent = recText;
+      document.getElementById('ec-wish').textContent = state.wish;
+      document.getElementById('ec-from').textContent = sndText;
+
+      document.getElementById('np-title').textContent = p.title;
+      document.getElementById('np-desc').textContent = p.desc;
+
+      document.getElementById('nl-submit').textContent = `Оформить сертификат · ${rub(p.price)}`;
+      document.getElementById('ms-title').textContent = p.title;
+      document.getElementById('ms-price').textContent = `${rub(p.price)} · ${a.label} · PNG + PDF`;
+      document.getElementById('toggle-env-btn').textContent = state.isOpen ? 'Сложить в конверт' : 'Открыть конверт';
+
+      document.querySelectorAll('.nom-btn').forEach((b) => {
+        b.setAttribute('aria-pressed', String(b.dataset.quickId === state.serviceId));
+      });
+      document.querySelectorAll('[data-aud]').forEach((b) => {
+        b.setAttribute('aria-pressed', String(b.dataset.aud === state.audience));
+      });
+      document.querySelectorAll('[data-ed]').forEach((b) => {
+        b.setAttribute('aria-pressed', String(b.dataset.ed === state.ed));
+      });
+      document.querySelectorAll('[data-rib]').forEach((b) => {
+        b.setAttribute('aria-pressed', String(b.dataset.rib === state.rib));
+      });
+    }
+
+    if (!reduced && window.matchMedia('(pointer: fine)').matches) {
+      heroCard.addEventListener('pointermove', (e) => {
+        const r = heroCard.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width;
+        const y = (e.clientY - r.top) / r.height;
+        heroCard.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
+        heroCard.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
+        heroCard.style.transform = `rotateX(${((0.5 - y) * 8).toFixed(2)}deg) rotateY(${((x - 0.5) * 10).toFixed(2)}deg)`;
+      });
+      heroCard.addEventListener('pointerleave', () => { heroCard.style.transform = ''; });
+    }
+
+    document.querySelectorAll('.nom-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        state.serviceId = b.dataset.quickId;
+        const rad = document.getElementById(`opt-${state.serviceId}`);
+        if (rad) rad.checked = true;
+        pulseCard();
+        sync();
+      });
+    });
+
+    document.querySelectorAll('[data-aud]').forEach((b) => {
+      b.addEventListener('click', () => setAudience(b.dataset.aud, true));
+    });
+
+    document.querySelectorAll('[data-pick-aud]').forEach((b) => {
+      b.addEventListener('click', () => {
+        setAudience(b.dataset.pickAud, false);
+        state.isOpen = true;
+        sync();
+        document.getElementById('cert-studio').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+      });
+    });
+
+    document.querySelectorAll('input[name="nl_aud"]').forEach((r) => {
+      r.addEventListener('change', () => setAudience(r.value, true));
+    });
+
+    document.querySelectorAll('input[name="nl_pkg"]').forEach((r) => {
+      r.addEventListener('change', () => {
+        state.serviceId = r.value;
+        state.isOpen = true;
+        sync();
+      });
+    });
+
+    document.querySelectorAll('[data-ed]').forEach((b) => {
+      b.addEventListener('click', () => {
+        state.ed = b.dataset.ed;
+        pulseCard();
+        sync();
+      });
+    });
+    document.querySelectorAll('[data-rib]').forEach((b) => {
+      b.addEventListener('click', () => { state.rib = b.dataset.rib; sync(); });
+    });
+    document.getElementById('toggle-env-btn').addEventListener('click', () => { state.isOpen = !state.isOpen; sync(); });
+
+    recInputEl.addEventListener('input', (e) => {
+      state.recInput = e.target.value.trim();
+      state.isOpen = true;
+      sync();
+    });
+    sndInputEl.addEventListener('input', (e) => {
+      state.sndInput = e.target.value.trim();
+      sync();
+    });
+    document.getElementById('nl-wish').addEventListener('input', (e) => {
+      state.wish = e.target.value.trim() || DEFAULT_WISH;
+      state.isOpen = true;
+      sync();
+    });
+    document.querySelectorAll('[data-wish]').forEach((b) => {
+      b.addEventListener('click', () => {
+        document.getElementById('nl-wish').value = b.dataset.wish;
+        state.wish = b.dataset.wish;
+        state.isOpen = true;
+        sync();
+      });
+    });
+
+    // Канал получения
+    const tgWrap = document.getElementById('nl-tg-wrap');
+    const emailWrap = document.getElementById('nl-email-wrap');
+    const emailInput = document.getElementById('nl-email');
+    document.querySelectorAll('input[name="nl_chan"]').forEach((r) => {
+      r.addEventListener('change', () => {
+        tgWrap.hidden = r.value !== 'telegram';
+        emailWrap.hidden = r.value !== 'email';
+        emailInput.required = r.value === 'email';
+      });
+    });
+
+    // Время вручения
+    document.querySelectorAll('input[name="nl_del"]').forEach((r) => {
+      r.addEventListener('change', () => {
+        document.getElementById('nl-sched-row').hidden = r.value !== 'scheduled';
+      });
+    });
+
+    // Modal Dialog + Safari fallback
+    const orderDialog = document.getElementById('order-dialog');
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const outside = (e, d) => {
+        const r = d.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let pressedOut = false;
+      orderDialog.addEventListener('pointerdown', (e) => { pressedOut = outside(e, orderDialog); });
+      orderDialog.addEventListener('pointerup', (e) => { if (pressedOut && outside(e, orderDialog)) orderDialog.close(); });
+    }
+    document.getElementById('dlg-close-btn').addEventListener('click', () => orderDialog.close());
+    document.getElementById('dlg-ok-btn').addEventListener('click', () => orderDialog.close());
+
+    // Mobile sticky CTA
+    const stickyBar = document.getElementById('mobile-sticky');
+    let heroOut = false, studioIn = false;
+    const updSticky = () => stickyBar.classList.toggle('is-visible', heroOut && !studioIn);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((es) => { heroOut = !es[0].isIntersecting; updSticky(); }, { threshold: 0.12 }).observe(document.querySelector('.hero-section'));
+      new IntersectionObserver((es) => { studioIn = es[0].isIntersecting; updSticky(); }, { threshold: 0.08 }).observe(document.getElementById('cert-studio'));
+    }
+
+    // Валидация и отправка
+    const form = document.getElementById('cert-form');
+    const errBox = document.getElementById('form-error');
+    const submitBtn = document.getElementById('nl-submit');
+    const touched = new WeakSet();
+
+    const syncField = (el, force = false) => {
+      if (!el?.matches?.('input, textarea')) return;
+      const inv = force
+        ? !el.validity.valid
+        : (CSS.supports('selector(:user-invalid)') ? (el.matches(':user-invalid') || (touched.has(el) && !el.validity.valid)) : (touched.has(el) && !el.validity.valid));
+      el.classList.toggle('user-invalid-fallback', inv);
+      el.setAttribute('aria-invalid', inv ? 'true' : 'false');
+    };
+    form.querySelectorAll('input:not([type="radio"]):not([type="checkbox"]), textarea').forEach((el) => el.setAttribute('aria-invalid', 'false'));
+    form.addEventListener('blur', (e) => { touched.add(e.target); syncField(e.target); }, true);
+    form.addEventListener('input', (e) => {
+      errBox.hidden = true;
+      if (e.target.getAttribute('aria-invalid') === 'true') syncField(e.target);
+    });
+
+    function showFormError(msg) {
+      errBox.textContent = msg;
+      errBox.hidden = false;
+      errBox.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errBox.hidden = true;
+
+      let bad = null;
+      for (const el of form.querySelectorAll('input:not([type="radio"]):not([type="checkbox"]):not([hidden]), textarea')) {
+        if (el.closest('[hidden]') || el.closest('.visually-hidden')) continue;
+        touched.add(el);
+        if (!el.validity.valid) { syncField(el, true); if (!bad) bad = el; }
+      }
+      if (bad) { bad.focus(); return; }
+
+      const channel = (form.querySelector('input[name="nl_chan"]:checked') || {}).value || 'telegram';
+      const deliveryMode = (form.querySelector('input[name="nl_del"]:checked') || {}).value || 'now';
+      const payload = {
+        service_id: state.serviceId,
+        audience: state.audience,
+        edition: state.ed,
+        ribbon: state.rib,
+        rec: recInputEl.value.trim(),
+        snd: sndInputEl.value.trim(),
+        wish: document.getElementById('nl-wish').value.trim(),
+        channel,
+        phone: document.getElementById('nl-phone').value.trim(),
+        tg_handle: document.getElementById('nl-tg').value.trim(),
+        email: document.getElementById('nl-email').value.trim(),
+        delivery_mode: deliveryMode,
+        send_at: deliveryMode === 'scheduled' ? document.getElementById('nl-send-at').value : '',
+        website: document.getElementById('nl-website').value,
+        opened_at: FORM_OPENED_AT
+      };
+
+      const prevText = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Отправляем заявку...';
+
+      const showOrderModal = (data) => {
+        const summary = document.getElementById('dlg-summary');
+        summary.textContent = '';
+        const addRow = (k, v, cls = '') => {
+          const d = document.createElement('div');
+          d.className = `dlg-sum-row ${cls}`;
+          const s1 = document.createElement('span'); s1.textContent = k;
+          const s2 = document.createElement('strong'); s2.textContent = v; s2.className = 'tabular';
+          d.append(s1, s2);
+          summary.append(d);
+        };
+        addRow('Номер сертификата', `№ ${data.order_code}`);
+        addRow('Оформление', data.audience_label || AUD_DEFAULTS[state.audience].label);
+        addRow('Получатель', payload.rec);
+        addRow('Сумма к оплате', data.total_display || rub(data.total), 'dlg-sum-total');
+
+        document.getElementById('dlg-title').textContent = `Заявка № ${data.order_code} принята`;
+        document.getElementById('dlg-test-note').hidden = !data.test_mode;
+
+        const contactBtn = document.getElementById('dlg-contact-btn');
+        if (data.contact_url) {
+          contactBtn.href = data.contact_url;
+          contactBtn.textContent = data.contact_label || 'Написать в Telegram для оплаты';
+          contactBtn.hidden = false;
+        } else {
+          contactBtn.hidden = true;
+        }
+
+        orderDialog.showModal();
+      };
+
+      try {
+        // Предпросмотр на статическом GitHub Pages (где PHP не исполняется)
+        if (location.hostname.endsWith('github.io')) {
+          const p = currentNom();
+          const a = AUD_DEFAULTS[state.audience];
+          const code = `NL-26-${Math.floor(1000 + Math.random() * 9000)}`;
+          const shortText = `Здравствуйте! Оформил(а) заявку на подарочный сертификат № ${code} на сумму ${rub(p.price)} (${a.label}). Подскажите реквизиты для оплаты.`;
+          showOrderModal({
+            ok: true,
+            order_code: code,
+            audience_label: a.label,
+            total: p.price,
+            total_display: rub(p.price),
+            test_mode: true,
+            contact_url: `https://t.me/nolishnego?text=${encodeURIComponent(shortText)}`,
+            contact_label: 'Написать в Telegram для оплаты'
+          });
+          return;
+        }
+
+        const res = await fetch('./send.php', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json; charset=utf-8',
+            'X-Requested-With': 'XMLHttpRequest'
+          },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data || !data.ok) {
+          showFormError((data && data.error) || 'Не удалось отправить заявку. Попробуйте ещё раз или напишите нам в Telegram @nolishnego.');
+          return;
+        }
+        showOrderModal(data);
+      } catch (_) {
+        showFormError('Ошибка соединения с сервером. Напишите нам в Telegram @nolishnego или по телефону +7 (901) 705-02-05.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = prevText;
+      }
+    });
+
+    sync();
+  </script>
+</body>
+</html>

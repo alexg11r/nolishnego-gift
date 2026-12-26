@@ -1,0 +1,8 @@
+# Private & local files (never publish to public GitHub)
+BRIEF.md
+config.php
+data/
+*.zip
+*.log
+.DS_Store
+Thumbs.db
