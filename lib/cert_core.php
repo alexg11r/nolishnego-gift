@@ -558,13 +558,13 @@ function nlEnsureCertificateFiles(array $order, array $cfg): ?array
         @imagettftext($img, 54, 0, 102, 158, $cFg, $fontDisplay, $cfg['studio']['brand']);
     }
 
-    imagefilledrectangle($img, 102, 198, 456, 236, $cBadgeBg);
-    @imagettftext($img, 17, 0, 120, 224, $cBadgeFg, $fontBold, 'ПОДАРОЧНЫЙ СЕРТИФИКАТ');
-    @imagettftext($img, 20, 0, 476, 226, $cFg, $fontMedium, '№ ' . $order['code']);
+    imagefilledrectangle($img, 102, 198, 480, 238, $cBadgeBg);
+    @imagettftext($img, 17, 0, 122, 225, $cBadgeFg, $fontBold, 'ПОДАРОЧНЫЙ СЕРТИФИКАТ');
+    @imagettftext($img, 20, 0, 502, 227, $cFg, $fontMedium, '№ ' . $order['code']);
 
     $titleUpper = nlUpper((string)$order['card_title']);
-    $titleSize = nlFitFontSize(str_replace('₽', 'Р', $titleUpper), $fontDisplay, 82.0, 48.0, 900);
-    nlDrawBebasRub($img, $titleSize, 102, 356, $cFg, $fontDisplay, $fontBold, $titleUpper);
+    $titleSize = nlFitFontSize(str_replace('₽', 'Р', $titleUpper), $fontDisplay, 82.0, 48.0, 860);
+    nlDrawBebasRub($img, $titleSize, 102, 356, $cFg, $fontDisplay, $fontMedium, $titleUpper);
 
     @imagettftext($img, 19, 0, 102, 400, $cMuted, $fontMedium, 'Лазерная эпиляция · Восковая депиляция · Шугаринг');
     @imagettftext($img, 18, 0, 102, 430, $cMuted, $fontBody, 'Возможна полная или частичная оплата абонемента');
