@@ -712,9 +712,20 @@ function nlFinalizePaidOrder(string $orderId, array $cfg, array $paymentMeta = [
         }
         $adminIds = array_values(array_filter(array_map('trim', array_map('strval', $adminIds))));
 
-        $deliveryText = ($order['delivery_mode'] ?? 'now') === 'scheduled' && !empty($order['send_at'])
-            ? ('К дате: ' . nlEsc(str_replace('T', ' ', (string)$order['send_at'])))
-            : 'Сразу после оплаты (автовыдача)';
+        $channelLabels = [
+            'telegram' => 'Telegram',
+            'whatsapp' => 'WhatsApp',
+            'email'    => 'Email',
+        ];
+        $channelLabel = $channelLabels[$order['channel'] ?? 'telegram'] ?? 'Telegram';
+
+        $deliveryText = 'Сразу после оплаты (автовыдача)';
+        if (($order['delivery_mode'] ?? 'now') === 'scheduled' && !empty($order['send_at'])) {
+            $rawAt = (string)$order['send_at'];
+            $tsAt = strtotime($rawAt);
+            $fmtAt = $tsAt !== false ? date('d.m.Y H:i', $tsAt) : str_replace('T', ' ', $rawAt);
+            $deliveryText = 'К дате: ' . nlEsc($fmtAt) . ' (МСК)';
+        }
 
         $lines = [
             '✅ <b>ОПЛАЧЕН СЕРТИФИКАТ · ' . nlEsc($cfg['studio']['brand']) . '</b>',
@@ -729,8 +740,9 @@ function nlFinalizePaidOrder(string $orderId, array $cfg, array $paymentMeta = [
             $lines[] = '<b>От кого:</b> ' . nlEsc((string)$order['snd']);
         }
         $lines[] = '<b>Поздравление:</b> «' . nlEsc((string)$order['wish']) . '»';
-        $lines[] = '<b>Вручение:</b> ' . $deliveryText;
         $lines[] = '';
+        $lines[] = '<b>Способ получения:</b> ' . nlEsc($channelLabel);
+        $lines[] = '<b>Вручение:</b> ' . $deliveryText;
         $lines[] = '<b>Телефон покупателя:</b> <code>' . nlEsc((string)$order['phone']) . '</code>';
         if (!empty($order['tg_handle'])) {
             $lines[] = '<b>Telegram:</b> @' . nlEsc((string)$order['tg_handle']);
