@@ -86,6 +86,12 @@ function nlPrivateDir(): string
     if (!is_dir($dir)) {
         @mkdir($dir, 0750, true);
     }
+    if ($dir === $siteRoot . '/data') {
+        $ht = $dir . '/.htaccess';
+        if (!is_file($ht)) {
+            @file_put_contents($ht, "Require all denied\nDeny from all\n");
+        }
+    }
     return $dir;
 }
 
@@ -389,6 +395,15 @@ function nlBuildA5Pdf(string $jpegData, int $imgW, int $imgH): string
     return $pdf;
 }
 
+function nlFilledPolygon($img, array $points, int $color): void
+{
+    if (PHP_VERSION_ID >= 80100) {
+        @imagefilledpolygon($img, $points, $color);
+    } else {
+        @imagefilledpolygon($img, $points, (int)(count($points) / 2), $color);
+    }
+}
+
 function nlEnsureCertificateFiles(array $order, array $cfg): ?array
 {
     $certsDir = nlPrivateDir() . '/certs';
@@ -428,6 +443,61 @@ function nlEnsureCertificateFiles(array $order, array $cfg): ?array
     }
     imagealphablending($img, true);
     imagesavealpha($img, true);
+
+    // 1. Фон и геометрия выбранного конверта (ribbon)
+    $ribbons = [
+        'bronze'   => ['bg1' => '#8C5E3C', 'bg2' => '#5E3C23', 'flap' => '#734B2E', 'line' => '#C7A282', 'sealBg' => '#472C18', 'sealFg' => '#F5F3F2'],
+        'concrete' => ['bg1' => '#C2BFBB', 'bg2' => '#9A9792', 'flap' => '#ABA8A3', 'line' => '#F5F3F2', 'sealBg' => '#1D1D1D', 'sealFg' => '#F5F3F2'],
+        'steel'    => ['bg1' => '#4A5568', 'bg2' => '#2D3646', 'flap' => '#3C4657', 'line' => '#A0AEC0', 'sealBg' => '#1E2530', 'sealFg' => '#F5F3F2'],
+        'graphite' => ['bg1' => '#2B2E35', 'bg2' => '#16181C', 'flap' => '#202329', 'line' => '#6B7280', 'sealBg' => '#111317', 'sealFg' => '#F5F3F2'],
+    ];
+    $ribKey = (string)($order['ribbon'] ?? (($order['audience'] ?? 'women') === 'men' ? 'steel' : 'bronze'));
+    $rib = $ribbons[$ribKey] ?? $ribbons['bronze'];
+
+    [$er1, $eg1, $eb1] = nlHexToRgb($rib['bg1']);
+    [$er2, $eg2, $eb2] = nlHexToRgb($rib['bg2']);
+    for ($y = 0; $y < $h; $y++) {
+        $t = $y / ($h - 1);
+        $col = imagecolorallocate(
+            $img,
+            (int)round($er1 + ($er2 - $er1) * $t),
+            (int)round($eg1 + ($eg2 - $eg1) * $t),
+            (int)round($eb1 + ($eb2 - $eb1) * $t)
+        );
+        imageline($img, 0, $y, $w, $y, $col);
+    }
+
+    [$flr, $flg, $flb] = nlHexToRgb($rib['flap']);
+    [$lnr, $lng, $lnb] = nlHexToRgb($rib['line']);
+    $cFlap = imagecolorallocatealpha($img, $flr, $flg, $flb, 48);
+    $cEnvLine = imagecolorallocatealpha($img, $lnr, $lng, $lnb, 56);
+
+    $pocketY = $h - 150;
+    nlFilledPolygon($img, [0, $pocketY, (int)($w / 2), $h - 18, 0, $h], $cFlap);
+    nlFilledPolygon($img, [$w, $pocketY, (int)($w / 2), $h - 18, $w, $h], $cFlap);
+    imagesetthickness($img, 2);
+    imageline($img, 0, $pocketY, (int)($w / 2), $h - 18, $cEnvLine);
+    imageline($img, (int)($w / 2), $h - 18, $w, $pocketY, $cEnvLine);
+    imagesetthickness($img, 1);
+
+    // 2. Внутренняя карточка сертификата (1488x856) поверх конверта
+    $mX = 56;
+    $mTop = 44;
+    $cW = $w - $mX * 2;
+    $cH = 856;
+
+    foreach ([[14, 114], [10, 108], [6, 100]] as [$off, $shAlpha]) {
+        $cSh = imagecolorallocatealpha($img, 0, 0, 0, $shAlpha);
+        imagefilledrectangle($img, $mX - (int)($off / 2), $mTop + $off, $mX + $cW + (int)($off / 2), $mTop + $cH + $off, $cSh);
+    }
+
+    $card = imagecreatetruecolor($cW, $cH);
+    if ($card === false) {
+        imagedestroy($img);
+        return null;
+    }
+    imagealphablending($card, true);
+    imagesavealpha($card, true);
 
     $palettes = [
         'women_concrete' => [
@@ -473,26 +543,26 @@ function nlEnsureCertificateFiles(array $order, array $cfg): ?array
     if (!empty($pal['tex']) && is_file($pal['tex'])) {
         $texImg = @imagecreatefromjpeg($pal['tex']);
         if ($texImg !== false) {
-            imagecopyresampled($img, $texImg, 0, 0, 0, 0, $w, $h, imagesx($texImg), imagesy($texImg));
+            imagecopyresampled($card, $texImg, 0, 0, 0, 0, $cW, $cH, imagesx($texImg), imagesy($texImg));
             imagedestroy($texImg);
             [$tr, $tg, $tb] = nlHexToRgb($pal['tint']);
-            $cTint = imagecolorallocatealpha($img, $tr, $tg, $tb, (int)$pal['tintAlpha']);
-            imagefilledrectangle($img, 0, 0, $w, $h, $cTint);
+            $cTint = imagecolorallocatealpha($card, $tr, $tg, $tb, (int)$pal['tintAlpha']);
+            imagefilledrectangle($card, 0, 0, $cW, $cH, $cTint);
             $texDrawn = true;
         }
     }
     if (!$texDrawn) {
         [$r1, $g1, $b1] = nlHexToRgb($pal['bg1']);
         [$r2, $g2, $b2] = nlHexToRgb($pal['bg2']);
-        for ($y = 0; $y < $h; $y++) {
-            $t = $y / ($h - 1);
+        for ($y = 0; $y < $cH; $y++) {
+            $t = $y / ($cH - 1);
             $col = imagecolorallocate(
-                $img,
+                $card,
                 (int)round($r1 + ($r2 - $r1) * $t),
                 (int)round($g1 + ($g2 - $g1) * $t),
                 (int)round($b1 + ($b2 - $b1) * $t)
             );
-            imageline($img, 0, $y, $w, $y, $col);
+            imageline($card, 0, $y, $cW, $y, $col);
         }
     }
 
@@ -501,9 +571,9 @@ function nlEnsureCertificateFiles(array $order, array $cfg): ?array
         if ($charImg !== false) {
             $cw = imagesx($charImg);
             $ch = imagesy($charImg);
-            $targetH = 870;
+            $targetH = 770;
             $targetW = (int)round($cw * ($targetH / $ch));
-            imagecopyresampled($img, $charImg, $w - $targetW - 58, $h - $targetH - 44, 0, 0, $targetW, $targetH, $cw, $ch);
+            imagecopyresampled($card, $charImg, $cW - $targetW - 42, $cH - $targetH - 28, 0, 0, $targetW, $targetH, $cw, $ch);
             imagedestroy($charImg);
         }
     }
@@ -515,31 +585,31 @@ function nlEnsureCertificateFiles(array $order, array $cfg): ?array
     [$bbr, $bbg, $bbb] = nlHexToRgb($pal['badgeBg']);
     [$bfr, $bfg, $bfb] = nlHexToRgb($pal['badgeFg']);
 
-    $cFg      = imagecolorallocate($img, $fr, $fg, $fb);
-    $cAcc     = imagecolorallocate($img, $ar, $ag, $ab);
-    $cAccText = imagecolorallocate($img, $atr, $atg, $atb);
-    $cMuted   = imagecolorallocate($img, $mr, $mg, $mb);
-    $cBadgeBg = imagecolorallocate($img, $bbr, $bbg, $bbb);
-    $cBadgeFg = imagecolorallocate($img, $bfr, $bfg, $bfb);
-    $cLine1   = imagecolorallocatealpha($img, $ar, $ag, $ab, 32);
-    $cLine2   = imagecolorallocatealpha($img, $fr, $fg, $fb, 92);
+    $cFg      = imagecolorallocate($card, $fr, $fg, $fb);
+    $cAcc     = imagecolorallocate($card, $ar, $ag, $ab);
+    $cAccText = imagecolorallocate($card, $atr, $atg, $atb);
+    $cMuted   = imagecolorallocate($card, $mr, $mg, $mb);
+    $cBadgeBg = imagecolorallocate($card, $bbr, $bbg, $bbb);
+    $cBadgeFg = imagecolorallocate($card, $bfr, $bfg, $bfb);
+    $cLine1   = imagecolorallocatealpha($card, $ar, $ag, $ab, 32);
+    $cLine2   = imagecolorallocatealpha($card, $fr, $fg, $fb, 92);
 
-    imagesetthickness($img, 2);
-    imagerectangle($img, 42, 42, $w - 42, $h - 42, $cLine1);
-    imagesetthickness($img, 1);
-    imagerectangle($img, 54, 54, $w - 54, $h - 54, $cLine2);
+    imagesetthickness($card, 2);
+    imagerectangle($card, 24, 24, $cW - 24, $cH - 24, $cLine1);
+    imagesetthickness($card, 1);
+    imagerectangle($card, 34, 34, $cW - 34, $cH - 34, $cLine2);
 
-    imagesetthickness($img, 5);
+    imagesetthickness($card, 4);
     foreach ([
-        [42, 98, 42, 42, 98, 42],
-        [$w - 98, 42, $w - 42, 42, $w - 42, 98],
-        [42, $h - 98, 42, $h - 42, 98, $h - 42],
-        [$w - 98, $h - 42, $w - 42, $h - 42, $w - 42, $h - 98],
+        [24, 72, 24, 24, 72, 24],
+        [$cW - 72, 24, $cW - 24, 24, $cW - 24, 72],
+        [24, $cH - 72, 24, $cH - 24, 72, $cH - 24],
+        [$cW - 72, $cH - 24, $cW - 24, $cH - 24, $cW - 24, $cH - 72],
     ] as [$x1, $y1, $x2, $y2, $x3, $y3]) {
-        imageline($img, $x1, $y1, $x2, $y2, $cAcc);
-        imageline($img, $x2, $y2, $x3, $y3, $cAcc);
+        imageline($card, $x1, $y1, $x2, $y2, $cAcc);
+        imageline($card, $x2, $y2, $x3, $y3, $cAcc);
     }
-    imagesetthickness($img, 1);
+    imagesetthickness($card, 1);
 
     $logoLoaded = false;
     if (!empty($pal['logo']) && is_file($pal['logo'])) {
@@ -547,52 +617,85 @@ function nlEnsureCertificateFiles(array $order, array $cfg): ?array
         if ($logoImg !== false) {
             $lw = imagesx($logoImg);
             $lh = imagesy($logoImg);
-            $targetH = 78;
+            $targetH = 68;
             $targetW = (int)round($lw * ($targetH / $lh));
-            imagecopyresampled($img, $logoImg, 102, 94, 0, 0, $targetW, $targetH, $lw, $lh);
+            imagecopyresampled($card, $logoImg, 74, 62, 0, 0, $targetW, $targetH, $lw, $lh);
             imagedestroy($logoImg);
             $logoLoaded = true;
         }
     }
     if (!$logoLoaded) {
-        @imagettftext($img, 54, 0, 102, 158, $cFg, $fontDisplay, $cfg['studio']['brand']);
+        @imagettftext($card, 48, 0, 74, 118, $cFg, $fontDisplay, $cfg['studio']['brand']);
     }
 
-    imagefilledrectangle($img, 102, 198, 480, 238, $cBadgeBg);
-    @imagettftext($img, 17, 0, 122, 225, $cBadgeFg, $fontBold, 'ПОДАРОЧНЫЙ СЕРТИФИКАТ');
-    @imagettftext($img, 20, 0, 502, 227, $cFg, $fontMedium, '№ ' . $order['code']);
+    imagefilledrectangle($card, 74, 152, 434, 190, $cBadgeBg);
+    @imagettftext($card, 16, 0, 92, 178, $cBadgeFg, $fontBold, 'ПОДАРОЧНЫЙ СЕРТИФИКАТ');
+    @imagettftext($card, 19, 0, 454, 180, $cFg, $fontMedium, '№ ' . $order['code']);
 
     $titleUpper = nlUpper((string)$order['card_title']);
-    $titleSize = nlFitFontSize(str_replace('₽', 'Р', $titleUpper), $fontDisplay, 82.0, 48.0, 860);
-    nlDrawBebasRub($img, $titleSize, 102, 356, $cFg, $fontDisplay, $fontMedium, $titleUpper);
+    $titleSize = nlFitFontSize(str_replace('₽', 'Р', $titleUpper), $fontDisplay, 76.0, 44.0, 760);
+    nlDrawBebasRub($card, $titleSize, 74, 298, $cFg, $fontDisplay, $fontMedium, $titleUpper);
 
-    @imagettftext($img, 19, 0, 102, 400, $cMuted, $fontMedium, 'Лазерная эпиляция · Восковая депиляция · Шугаринг');
-    @imagettftext($img, 18, 0, 102, 430, $cMuted, $fontBody, 'Возможна полная или частичная оплата абонемента');
+    @imagettftext($card, 18, 0, 74, 340, $cMuted, $fontMedium, 'Лазерная эпиляция · Восковая депиляция · Шугаринг');
+    @imagettftext($card, 17, 0, 74, 368, $cMuted, $fontBody, 'Возможна полная или частичная оплата абонемента');
 
-    imagefilledrectangle($img, 102, 458, 210, 464, $cAcc);
+    imagefilledrectangle($card, 74, 394, 178, 400, $cAcc);
 
     $recUpper = nlUpper((string)$order['rec']);
-    $recSize = nlFitFontSize($recUpper, $fontDisplay, 60.0, 36.0, 840);
-    @imagettftext($img, $recSize, 0, 102, 550, $cAccText, $fontDisplay, $recUpper);
+    $recSize = nlFitFontSize($recUpper, $fontDisplay, 56.0, 32.0, 750);
+    @imagettftext($card, $recSize, 0, 74, 480, $cAccText, $fontDisplay, $recUpper);
 
-    $wishLines = nlWrapLines((string)$order['wish'], $fontBody, 23.0, 820, 3);
-    $wy = 616;
+    $wishLines = nlWrapLines((string)$order['wish'], $fontBody, 22.0, 730, 3);
+    $wy = 540;
     foreach ($wishLines as $line) {
-        @imagettftext($img, 23, 0, 102, $wy, $cMuted, $fontBody, $line);
-        $wy += 38;
+        @imagettftext($card, 22, 0, 74, $wy, $cMuted, $fontBody, $line);
+        $wy += 36;
     }
 
-    imageline($img, 102, 774, 920, 774, $cLine2);
+    imageline($card, 74, 678, 820, 678, $cLine2);
     $fromLabel = ($order['snd'] ?? '') !== '' ? (string)$order['snd'] : ('Салон ' . $cfg['studio']['brand']);
-    @imagettftext($img, 22, 0, 102, 826, $cFg, $fontMedium, $fromLabel);
+    @imagettftext($card, 20, 0, 74, 724, $cFg, $fontMedium, $fromLabel);
     @imagettftext(
-        $img, 17, 0, 102, 866, $cMuted, $fontBody,
+        $card, 16, 0, 74, 760, $cMuted, $fontBody,
         $cfg['studio']['city'] . ', ' . $cfg['studio']['metro'] . ' · ' . $cfg['studio']['addr']
     );
     @imagettftext(
-        $img, 17, 0, 102, 898, $cMuted, $fontBody,
+        $card, 16, 0, 74, 790, $cMuted, $fontBody,
         $cfg['studio']['phone'] . '  ·  ' . $cfg['studio']['hours'] . '  ·  nolishnego.ru'
     );
+
+    // Переносим готовую карточку на конверт
+    imagecopy($img, $card, $mX, $mTop, 0, 0, $cW, $cH);
+    imagedestroy($card);
+
+    // 3. Передний клапан конверта и фирменная печать «НЛ»
+    $cLip = imagecolorallocatealpha($img, $er1, $eg1, $eb1, 4);
+    $cLipLine = imagecolorallocatealpha($img, $lnr, $lng, $lnb, 30);
+    nlFilledPolygon($img, [0, $h - 96, (int)($w / 2), $h - 56, $w, $h - 96, $w, $h, 0, $h], $cLip);
+    imagesetthickness($img, 3);
+    imageline($img, 0, $h - 96, (int)($w / 2), $h - 56, $cLipLine);
+    imageline($img, (int)($w / 2), $h - 56, $w, $h - 96, $cLipLine);
+    imagesetthickness($img, 1);
+
+    [$sbr, $sbg, $sbb] = nlHexToRgb($rib['sealBg']);
+    [$sfr, $sfg, $sfb] = nlHexToRgb($rib['sealFg']);
+    $cx = (int)($w / 2);
+    $cy = $h - 56;
+    $rad = 38;
+    $cSealShadow = imagecolorallocatealpha($img, 0, 0, 0, 96);
+    $cSealRing   = imagecolorallocate($img, $lnr, $lng, $lnb);
+    $cSealBg     = imagecolorallocate($img, $sbr, $sbg, $sbb);
+    $cSealFg     = imagecolorallocate($img, $sfr, $sfg, $sfb);
+
+    imagefilledellipse($img, $cx, $cy + 2, ($rad + 4) * 2, ($rad + 4) * 2, $cSealShadow);
+    imagefilledellipse($img, $cx, $cy, $rad * 2, $rad * 2, $cSealRing);
+    imagefilledellipse($img, $cx, $cy, ($rad - 3) * 2, ($rad - 3) * 2, $cSealBg);
+
+    $mono = (string)($cfg['studio']['mono'] ?? 'НЛ');
+    $mBox = @imagettfbbox(28.0, 0, $fontDisplay, $mono);
+    $mw = $mBox ? abs($mBox[2] - $mBox[0]) : 30;
+    $mh = $mBox ? abs($mBox[7] - $mBox[1]) : 28;
+    @imagettftext($img, 28.0, 0, (int)round($cx - $mw / 2), (int)round($cy + $mh / 2), $cSealFg, $fontDisplay, $mono);
 
     imagepng($img, $pngPath, 6);
 
@@ -732,7 +835,8 @@ function nlFinalizePaidOrder(string $orderId, array $cfg, array $paymentMeta = [
             'Номер: <code>' . nlEsc((string)$order['code']) . '</code>',
             '',
             '<b>Сумма:</b> ' . nlEsc((string)$order['price_display']) . ' (Т-Банк · ОПЛАЧЕНО)',
-            '<b>Оформление:</b> ' . nlEsc((string)$order['audience_label']) . ' · ' . nlEsc((string)$order['edition_label']),
+            '<b>Оформление:</b> ' . nlEsc((string)$order['edition_label']),
+            '<b>Конверт:</b> ' . nlEsc((string)($order['ribbon_label'] ?? $order['ribbon'] ?? 'Бронза')),
             '',
             '<b>Кому:</b> ' . nlEsc((string)$order['rec']),
         ];

@@ -122,6 +122,7 @@ $ribbons = $cfg['ribbons'] ?? [];
 if (!isset($ribbons[$ribbon])) {
     $ribbon = $audience === 'men' ? 'steel' : 'bronze';
 }
+$ribbonLabel = (string)($ribbons[$ribbon] ?? $ribbon);
 
 $rec = nlCleanStr($in['rec'] ?? '', 48);
 if ($rec === '') {
@@ -197,6 +198,7 @@ $order = [
     'edition'        => $edition,
     'edition_label'  => $editionLabel,
     'ribbon'         => $ribbon,
+    'ribbon_label'   => $ribbonLabel,
     'rec'            => $rec,
     'snd'            => $snd,
     'wish'           => $wish,
@@ -218,7 +220,7 @@ nlSaveOrder($order);
 
 $baseUrl = nlBaseUrl();
 $successUrl = $baseUrl . '/success.php?o=' . rawurlencode($orderId) . '&t=' . rawurlencode($accessToken);
-$failUrl = $baseUrl . '/index.html?pay=fail#cert-studio';
+$failUrl = $baseUrl . '/?pay=fail#cert-studio';
 $notifyUrl = $baseUrl . '/tbank_webhook.php';
 
 $tbankData = [
