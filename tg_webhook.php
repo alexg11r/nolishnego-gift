@@ -102,7 +102,7 @@ if (preg_match('/^\/start(?:@\w+)?(?:\s+([a-fA-F0-9]{16,64}))?$/', $text, $m)) {
         }
     } else {
         $welcome = "Здравствуйте! Это бот подарочных сертификатов салона «Ничего лишнего».\n\n"
-            . "Оформить именной сертификат онлайн: https://gift.nolishnego.ru\n"
+            . "Оформить именной сертификат онлайн: https://nolishnego-gift.ru\n"
             . "Вопросы и запись: {$cfg['studio']['phone']} · @{$managerTg}";
         nlTgRequest($cfg, 'sendMessage', [
             'chat_id'                  => $chatId,

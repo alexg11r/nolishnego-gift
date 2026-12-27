@@ -71,7 +71,7 @@ function nlBaseUrl(): string
         || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https')
         || ((int)($_SERVER['SERVER_PORT'] ?? 80) === 443);
     $scheme = $isHttps ? 'https' : 'http';
-    $host = (string)($_SERVER['HTTP_HOST'] ?? 'gift.nolishnego.ru');
+    $host = (string)($_SERVER['HTTP_HOST'] ?? 'nolishnego-gift.ru');
     $dir = rtrim(str_replace('\\', '/', dirname((string)($_SERVER['SCRIPT_NAME'] ?? '/'))), '/');
     return $scheme . '://' . $host . ($dir === '' ? '' : $dir);
 }
